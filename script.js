@@ -1,15 +1,27 @@
-// Scroll reveal only. Without JS (or without IntersectionObserver) everything is simply visible.
-if ("IntersectionObserver" in window) {
+// Scroll reveal. Panels unroll once their top edge is near the bottom of the screen.
+// This checks scroll position instead of using IntersectionObserver, because a panel that is
+// clipped to nothing before it unrolls can be reported as not visible and would never open.
+// Without JS everything is simply visible, because the hidden state only exists under .armed.
+let pending = [...document.querySelectorAll(".reveal")];
+if (pending.length) {
   document.documentElement.classList.add("armed");
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }
+  const reveal = () => {
+    const limit = innerHeight * 0.88;
+    // At the very bottom (or when the whole page fits on screen) nothing more can scroll into range, so open everything.
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    pending = pending.filter((el) => {
+      if (!atEnd && el.getBoundingClientRect().top >= limit) return true;
+      el.classList.add("in");
+      return false;
+    });
+    if (!pending.length) {
+      removeEventListener("scroll", reveal);
+      removeEventListener("resize", reveal);
     }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  };
+  addEventListener("scroll", reveal, { passive: true });
+  addEventListener("resize", reveal);
+  reveal();
 }
 
 // The plate cat's pupils look toward the pointer, moving at most 1.6 drawing units.
@@ -129,4 +141,19 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     layer.append(p);
   }
   document.body.append(layer);
+}
+
+// Mark the nav link for the section nearest the middle of the screen.
+const navLinks = [...document.querySelectorAll(".top nav a")];
+if ("IntersectionObserver" in window && navLinks.length) {
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of navLinks) {
+        if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+    }
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  navLinks.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t && t.tagName === "SECTION") spy.observe(t); });
 }
