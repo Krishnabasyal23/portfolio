@@ -134,6 +134,7 @@
     <div class="intro">
       <p class="kicker">नमस्ते &middot; namaste</p>
       <h1>Krishna</h1>
+      <p class="dev-name" lang="ne">कृष्ण</p>
       <p class="lede">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
       <p class="sub">University student &middot; line cook &middot; aiming for a junior IT / data role</p>
       <p class="quip">I love writing code while my AI agents solve today's Wordle.
@@ -368,10 +369,20 @@
   <p class="clock" id="clock" hidden>
     <span>Kathmandu <time id="ktm-time">--:--:--</time> <small>(UTC+5:45)</small></span>
     <span id="ktm-diff"></span>
+    <label class="opt"><input type="checkbox" id="opt-trek-foot"> Trek meter</label>
     <button class="linklike" id="sky-btn" type="button">Sky: <span id="sky-name">day</span> (tap to preview)</button>
   </p>
   <p>Hand-built in plain HTML, CSS and SVG. Inspired by Nepali prayer flags, Himalayan ridgelines, dhaka fabric and tiered temple roofs; no sacred imagery is depicted.</p>
 </footer>
+
+<!-- Altitude meter: scroll position mapped onto a trek from Kathmandu to the summit. Decorative, so hidden from screen readers. -->
+<aside class="alt" id="alt" aria-hidden="true" hidden>
+  <p class="alt-read"><b id="alt-m">1,400</b> m <span id="alt-name">Kathmandu</span></p>
+  <div class="alt-track" id="alt-track">
+    <ol class="alt-stops" id="alt-stops"></ol>
+    <svg class="cat alt-cat" id="alt-cat"><use href="#cat"/></svg>
+  </div>
+</aside>
 
 <!-- Passport: stamps collected by exploring. Filled and shown by script.js. -->
 <button class="pp-btn" id="pp-btn" type="button" aria-expanded="false" aria-controls="pp-panel" hidden>
@@ -384,6 +395,7 @@
   <h2 id="pp-title" tabindex="-1">Passport</h2>
   <p class="pp-sub">Stamps are earned by exploring this site. They are saved only in your browser.</p>
   <ul class="pp-grid" id="pp-grid"></ul>
+  <label class="opt"><input type="checkbox" id="opt-trek"> Show the altitude trek meter</label>
   <div class="pp-visa" id="pp-visa" hidden>
     <span class="big">Visa approved</span>
     <p>You explored the whole portfolio. Let's talk.</p>
