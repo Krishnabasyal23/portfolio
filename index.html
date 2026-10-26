@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%AA%8C&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,6 +30,14 @@
       <rect width="4" height="4" fill="#e9d6a8"/>
       <path d="M0 0V4" stroke="#2a1810" stroke-opacity=".55" stroke-width=".9"/>
     </pattern>
+    <symbol id="blossom" viewBox="-10 -10 20 20">
+      <g fill="#f6b6c4" stroke="#d97a92" stroke-width=".5">
+        <ellipse cx="0" cy="-5" rx="3.6" ry="5"/><ellipse cx="0" cy="-5" rx="3.6" ry="5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-5" rx="3.6" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3.6" ry="5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-5" rx="3.6" ry="5" transform="rotate(288)"/>
+      </g>
+      <circle r="1.6" fill="#e2b04a"/>
+    </symbol>
     <symbol id="cat" viewBox="0 0 100 100">
       <g style="fill:var(--cat-fill,transparent);stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round">
         <path fill="none" d="M68 94C96 92 98 62 80 60"/>
@@ -59,6 +68,37 @@
 <main id="top">
 
   <div class="sky">
+  <!-- Red lanterns -->
+  <svg class="lantern l1" viewBox="0 0 44 112" aria-hidden="true">
+    <path d="M22 0V28" stroke="#2a1008" stroke-width="1.5" fill="none"/>
+    <rect x="12" y="26" width="20" height="6" rx="1.5" fill="#e2b04a"/>
+    <ellipse cx="22" cy="56" rx="19" ry="24" fill="#b3231a"/>
+    <path d="M22 32V80M10 35Q4 56 10 77M34 35Q40 56 34 77" stroke="#7a1410" stroke-width=".9" fill="none"/>
+    <rect x="13" y="78" width="18" height="5" rx="1.5" fill="#e2b04a"/>
+    <path d="M22 83V104M18 83L17 102M26 83L27 102" stroke="#e2b04a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="lantern l2" viewBox="0 0 44 112" aria-hidden="true">
+    <path d="M22 0V28" stroke="#2a1008" stroke-width="1.5" fill="none"/>
+    <rect x="12" y="26" width="20" height="6" rx="1.5" fill="#e2b04a"/>
+    <ellipse cx="22" cy="56" rx="19" ry="24" fill="#b3231a"/>
+    <path d="M22 32V80M10 35Q4 56 10 77M34 35Q40 56 34 77" stroke="#7a1410" stroke-width=".9" fill="none"/>
+    <rect x="13" y="78" width="18" height="5" rx="1.5" fill="#e2b04a"/>
+    <path d="M22 83V104M18 83L17 102M26 83L27 102" stroke="#e2b04a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  </svg>
+  <!-- Peach blossom branch in the corner -->
+  <svg class="branch" viewBox="0 0 300 210" aria-hidden="true">
+    <g fill="none" stroke="#2a1008" stroke-linecap="round">
+      <path stroke-width="6" d="M300 18C250 24 205 48 160 88S70 150 18 142"/>
+      <path stroke-width="3.5" d="M215 44C205 70 190 90 170 100"/>
+      <path stroke-width="3" d="M120 112C112 140 96 160 78 170"/>
+      <path stroke-width="2.5" d="M255 24C262 50 258 70 246 86"/>
+    </g>
+    <use href="#blossom" x="226" y="2" width="28" height="28"/><use href="#blossom" x="190" y="28" width="24" height="24"/>
+    <use href="#blossom" x="150" y="60" width="30" height="30"/><use href="#blossom" x="100" y="96" width="26" height="26"/>
+    <use href="#blossom" x="60" y="128" width="30" height="30"/><use href="#blossom" x="4" y="122" width="24" height="24"/>
+    <use href="#blossom" x="232" y="76" width="22" height="22"/><use href="#blossom" x="156" y="96" width="20" height="20"/>
+    <use href="#blossom" x="74" y="158" width="22" height="22"/>
+  </svg>
   <!-- Prayer flags (lungta): blue, white, red, green, yellow -->
   <div class="flags" aria-hidden="true"><svg class="cat on-string"><use href="#cat"/></svg></div>
 
@@ -292,6 +332,7 @@
         <p>Like the inscription at the foot of a paubha, this is who made the work and why.</p>
         <p>I'm a university student who also works the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
         <p>I'm looking for a junior IT or data role where that habit is useful.</p>
+        <span class="chop" role="img" aria-label="Red seal meaning verified">验</span>
         <p class="meta links">
           <a href="https://github.com/Krishnabasyal23" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener">LinkedIn</a>
