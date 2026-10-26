@@ -282,3 +282,7 @@ footer p { max-width: 640px; margin: 0 auto; }
 .top nav a[aria-current] { color: var(--gold); border-bottom: 2px solid var(--gold); }
 
 .section-title + .panel { margin-top: 34px; }
+
+/* portal jump: a full-screen canvas that is only shown (and only catches input) while the effect runs */
+.portal { display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; touch-action: none; cursor: progress; }
+.portal.on { display: block; }
