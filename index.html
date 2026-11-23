@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krishna — Portfolio</title>
-  <meta name="description" content="Student and line cook building systems that show their work: provably fair games, kitchen simulations and open-data analysis.">
+  <meta name="description" content="Computer Science graduate building systems that show their work: provably fair games, kitchen simulations and open-data analysis.">
   <meta property="og:title" content="Krishna — Portfolio">
   <meta property="og:description" content="Systems that show their work: provably fair games, kitchen simulations and open-data analysis.">
   <meta property="og:type" content="website">
@@ -29,8 +29,8 @@
     } catch (e) { v = p; }
     d.dataset.view = v === "playful" ? "playful" : "pro";
   } catch (e) { /* storage blocked: professional view */ }
-  // The cat opens the curtains on every page load, in both views, unless the visitor prefers reduced motion.
-  try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-intro"); } catch (e) { /* no intro */ }
+  // The cat opens the curtains on page load in the playful view only, unless the visitor prefers reduced motion.
+  try { if (document.documentElement.dataset.view === "playful" && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("has-intro"); } catch (e) { /* no intro */ }
 </script>
 </head>
 <body>
@@ -179,7 +179,7 @@
       <p class="dev-name" lang="ne">कृष्ण</p>
       <p class="lede">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
       <p class="hero-status only-pro"><i></i>Open to junior IT / data roles</p>
-      <p class="sub">University student &middot; line cook<span class="only-playful"> &middot; aiming for a junior IT / data role</span></p>
+      <p class="sub">Computer Science graduate, Algoma University<span class="only-playful"> &middot; aiming for a junior IT / data role</span></p>
       <p class="quip">I love writing code while my AI agents solve today's Wordle.
         <span class="tiles" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i></i><i class="g"></i></span></p>
       <a class="cta" href="#work">Unroll the work</a>
@@ -218,13 +218,12 @@
           <li><strong>Server is the source of truth.</strong> Payouts use exact decimals; the client only displays.</li>
           <li><strong>Honest odds.</strong> Season bonuses default to +4%, which keeps every strategy under 100% return.</li>
         </ul>
-        <p class="meta">Unity 6 &middot; C# &middot; Python API server (group project) &middot; SQLite &middot; SHA-256 &middot; MIT licence</p>
+        <p class="meta">Team project; I built most of the v2 server and the Unity game &middot; Unity 6 &middot; C# &middot; FastAPI &middot; SQLite &middot; SHA-256 &middot; MIT licence</p>
         <ul class="evidence" aria-label="Evidence for Catino">
-          <li><a href="https://github.com/Krishnabasyal23/kittycat" rel="noopener">Client code</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/KittyAPI" rel="noopener">API code</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/main/test" rel="noopener">223 server tests</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/kittycat/blob/main/CHANGELOG.md" rel="noopener">Release notes</a></li>
-          <li>Resume: coming soon</li>
+          <li><a href="https://github.com/Krishnabasyal23/catino" rel="noopener">Client code</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2" rel="noopener">API code</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2/test" rel="noopener">223 server tests</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/catino/blob/main/CHANGELOG.md" rel="noopener">Release notes</a></li>
         </ul>
         <figure class="shot"><img src="assets/catino-round.png" width="960" height="540" loading="lazy" alt="Catino mid-round: a cat chases a fish across a summer meadow while the HUD shows a green FAIR-VERIFIED badge and a Distracted banner at 7.04x."><figcaption>A round of Catino ending in a distraction, with the fairness badge shown top left.</figcaption></figure>
       </div>
@@ -386,28 +385,19 @@
     <div class="panel single reveal">
       <div class="body">
         <h3>Administrative assistant</h3>
-        <p class="tag">Alcoms &middot; January 2025 to present</p>
+        <p class="tag">Alcoms, Algoma Computer Science Society &middot; January 2025 to present</p>
         <ul>
-          <li>Manage events at the university.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="panel single reveal">
-      <div class="body">
-        <h3>Line cook</h3>
-        <p class="tag">Commercial kitchen &middot; ongoing</p>
-        <ul>
-          <li>Work ticket-driven service: read the order, build it to spec, send it on time.</li>
-          <li>Follow portioning and allergen procedures where a mistake reaches a real customer.</li>
-          <li>This is the daily problem behind Line Ready: turning a spec and a ticket into something checkable.</li>
+          <li>Plan and run the society's events, from coding nights and workshops to guest talks: booking rooms, lining up volunteers and keeping things on schedule.</li>
+          <li>Keep member sign-ups, records and announcements up to date and answer questions from members.</li>
+          <li>Act as the link between the executive team, members and university staff.</li>
         </ul>
       </div>
     </div>
     <h2 class="section-title edu-title"><span class="dev">शिक्षा</span> Education</h2>
     <div class="panel single reveal">
       <div class="body">
-        <h3>Algoma</h3>
-        <p class="tag">Bachelors in Computer Science &middot; Dec 2026</p>
+        <h3>Algoma University</h3>
+        <p class="tag">Bachelor of Computer Science &middot; Dec 2026</p>
       </div>
     </div>
   </section>
@@ -420,7 +410,7 @@
       <div class="body">
         <p class="only-playful">Like the inscription at the foot of a paubha, this is who made the work and why.</p>
         <p class="only-pro">A short note on who built this work and why.</p>
-        <p>I'm a university student who also works the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
+        <p>I'm a Computer Science graduate who has worked the line in commercial kitchens. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
         <p>I'm looking for a junior IT or data role where that habit is useful.</p>
         <span class="chop" role="img" aria-label="Red seal meaning verified">验</span>
         <p class="meta links">
@@ -511,7 +501,7 @@
         <dt>The cat on the prayer flags</dt>
         <dd>Poke it. It asks for attention now and then, and when you are further down the page it hangs upside down from the header to ask for pets. Annoy it too much and it pulls the curtains and yoinks your scroll until you slide over some treats. At night in your timezone it sleeps instead.</dd>
         <dt>The curtain intro</dt>
-        <dd>Every visit opens with curtains and a note from the cat. It lasts about two seconds, and you can skip it with the button or Escape.</dd>
+        <dd>In the playful view, every visit opens with curtains and a note from the cat. It lasts about two seconds, and you can skip it with the button or Escape.</dd>
         <dt>Passport</dt>
         <dd>Seven stamps are hidden in the site, such as inspecting every project, finishing a game round or petting the cat in the colophon. Any five earn a visa. Open it from the button in the corner.</dd>
         <dt>Pocket Catino</dt>

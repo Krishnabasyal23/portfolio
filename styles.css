@@ -562,13 +562,6 @@ html[data-view="pro"] .about { background: rgba(8, 14, 20, .8); }
 html[data-view="pro"] .about-card { color: var(--p-text); background: var(--p-card); border: 1px solid var(--p-line); border-radius: 10px; }
 html[data-view="pro"] .about-close { color: var(--p-text); background: var(--p-card); border-color: var(--p-line); }
 html[data-view="pro"] .feat dt { color: var(--p-amber); }
-/* the cat's curtains in the professional view: deep teal velvet with a thin amber rail, opened on every visit */
-html[data-view="pro"] .curtain-intro .curtain { background: repeating-linear-gradient(90deg, #0c3a44 0 26px, #09303a 26px 50px, #0f4652 50px 74px); }
-html[data-view="pro"] .curtain-intro .curtain::before { background: linear-gradient(var(--p-amber), #b98a3e); }
-html[data-view="pro"] .curtain-intro .curtain.l { border-right-color: #b98a3e; }
-html[data-view="pro"] .curtain-intro .curtain.r { border-left-color: #b98a3e; }
-html[data-view="pro"] .intro-scroll { color: var(--p-text); background: var(--p-card); border-block-color: var(--p-amber); border-radius: 10px; }
-html[data-view="pro"] .intro-scroll .cat { color: var(--p-amber); --cat-fill: #1d3342; }
 html[data-view="pro"] .intro-k { color: var(--p-mute); }
 html[data-view="pro"] .intro-skip { color: var(--p-text); background: rgba(14, 26, 35, .85); border-color: var(--p-amber); }
 html[data-view="pro"] .about-card .pp-kicker { display: none; }
