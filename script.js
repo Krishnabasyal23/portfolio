@@ -148,7 +148,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // Mark the nav link for the section nearest the middle of the screen.
-const navLinks = [...document.querySelectorAll(".top nav a")];
+const navLinks = [...document.querySelectorAll('.top nav a[href^="#"]')];
 if ("IntersectionObserver" in window && navLinks.length) {
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -832,21 +832,29 @@ const trek = (() => {
   syncHang();
 })();
 
-// First-visit intro. The head script adds the "intro" class only when it has not been seen; this runs it, and
-// remembers in localStorage (when available) that it was shown so it does not repeat.
+// Curtain intro: the cat opens the curtains when the page loads in the playful view, and again whenever the
+// visitor switches to it. The professional view never shows it. Skippable with the button or Escape.
+let runIntro = () => {};
 (() => {
-  const el = document.getElementById("intro");
-  if (!el || !document.documentElement.classList.contains("has-intro")) return;
-  let done = false;
+  const el = document.getElementById("intro"), root = document.documentElement;
+  if (!el) return;
+  let done = true, timer;
   const finish = () => {
     if (done) return;
     done = true;
+    clearTimeout(timer);
     el.classList.add("open");
-    setTimeout(() => { document.documentElement.classList.remove("has-intro"); el.classList.remove("open"); }, 800);
+    setTimeout(() => { root.classList.remove("has-intro"); el.classList.remove("open"); }, 800);
+  };
+  const start = (ms) => { done = false; timer = setTimeout(finish, ms); };
+  runIntro = () => {
+    if (!done || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.classList.add("has-intro");
+    start(1600); // shorter than the page-load intro so switching never feels like a wait
   };
   document.getElementById("intro-skip").addEventListener("click", finish);
   addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
-  setTimeout(finish, 2200);
+  if (root.classList.contains("has-intro")) start(2200);
 })();
 
 // About panel. Hidden until the About button is pressed; closes with the x, Escape or a click outside the card.
@@ -876,6 +884,7 @@ const trek = (() => {
   show(playful() ? "playful" : "pro");
   buttons.forEach((b) => b.addEventListener("click", () => {
     const v = b.dataset.v;
+    if (v === "playful" && !playful()) runIntro();
     show(v);
     try { localStorage.setItem("portfolio-view", v); } catch { /* ignore */ }
     try {
