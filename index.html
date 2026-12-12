@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Krishna — Portfolio</title>
-  <meta name="description" content="Computer Science graduate building systems that show their work: provably fair games, kitchen simulations and open-data analysis.">
-  <meta property="og:title" content="Krishna — Portfolio">
-  <meta property="og:description" content="Systems that show their work: provably fair games, kitchen simulations and open-data analysis.">
+  <title>Krishna Bashyal — Software and applied computing</title>
+  <meta name="description" content="Krishna Bashyal, Computer Science student at Algoma University. Software, embedded systems on Raspberry Pi and QNX, and computer vision. Projects with tests and checkable claims.">
+  <meta property="og:title" content="Krishna Bashyal — Software and applied computing">
+  <meta property="og:description" content="Software, embedded systems and computer vision. Projects with tests and checkable claims.">
   <meta property="og:type" content="website">
-  <!-- TODO(domain): og:image must be an absolute URL for link previews to work. Change "og.png" to https://<domain>/og.png once the domain is set. -->
-  <meta property="og:image" content="og.png">
+  <meta property="og:image" content="https://kbashyal.vercel.app/og.png">
+  <meta property="og:url" content="https://kbashyal.vercel.app/">
+  <link rel="canonical" href="https://kbashyal.vercel.app/">
   <meta property="og:image:alt" content="Krishna: a mandala and prayer flags above the words systems that show their work">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#4a0f0b">
+  <meta name="theme-color" content="#fbfaf7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239b2218'/%3E%3Cpath d='M17 30L16 12L29 22ZM47 30L48 12L35 22Z' fill='%23e2b04a'/%3E%3Ccircle cx='32' cy='37' r='17' fill='%23e2b04a'/%3E%3Ccircle cx='25.5' cy='34' r='2.6' fill='%234a0f0b'/%3E%3Ccircle cx='38.5' cy='34' r='2.6' fill='%234a0f0b'/%3E%3Cpath d='M29 43Q32 46 35 43' fill='none' stroke='%234a0f0b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%AA%8C&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 <script>
@@ -85,11 +86,13 @@
   <a class="mark" href="#top" aria-label="Top"><svg class="cat" aria-hidden="true"><use href="#cat"/></svg><span class="mark-name only-pro">Krishna</span></a>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
+    <a href="#research">Research</a>
     <a href="#skills">Skills</a>
     <a href="#play"><span class="only-playful">Play</span><span class="only-pro">Demos</span></a>
     <a href="#path">Experience</a>
     <button class="nav-btn" id="about-btn" type="button" aria-haspopup="dialog">About</button>
     <a href="#colophon">Contact</a>
+    <a class="only-pro" href="assets/Krishna_Bashyal_Resume.pdf">Resume</a>
   </nav>
   <div class="view-switch" role="group" aria-label="Choose a view">
     <button type="button" data-v="pro" aria-pressed="true">Professional</button>
@@ -175,21 +178,21 @@
 
     <div class="intro">
       <p class="kicker">नमस्ते &middot; namaste</p>
-      <h1>Krishna</h1>
+      <h1><span class="first">Krishna</span><span class="only-pro last"> Bashyal</span></h1>
       <p class="dev-name" lang="ne">कृष्ण</p>
-      <p class="lede">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
-      <p class="hero-status only-pro"><i></i>Open to junior IT / data roles</p>
-      <p class="sub">Computer Science graduate, Algoma University<span class="only-playful"> &middot; aiming for a junior IT / data role</span></p>
+      <p class="pro-sub only-pro">Computer Science &middot; Algoma University &middot; graduating 2027</p>
+      <p class="lede only-playful">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
+      <div class="bio">
+        <p>Hi! I'm a computer science student at Algoma University in Ontario. I like building games and the systems underneath them: game servers, real-time code on small hardware, and the tests that keep both honest.</p>
+        <p>On <a href="#catino">Catino</a>, a crash game up to 60 people play from their phones, I wrote most of the v2 server and its 223 tests. <a href="#heard-chef">Heard, Chef!</a> is my kitchen-line game that grades every plate and explains each lost star. Closer to the metal, I've written multithreaded C for a <a href="#qnx">Raspberry Pi running QNX</a>.</p>
+        <p>Lately I've been pulling toward data science. Right now that means <a href="#dinesafe">Toronto's restaurant inspection records</a>: 123,627 rows cleaned into SQLite, and the questions they can answer.</p>
+      </div>
+      <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
+      <p class="hero-links only-pro"><a href="assets/Krishna_Bashyal_Resume.pdf">resume</a><a href="https://github.com/Krishnabasyal23" rel="noopener">github</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener">linkedin</a><a href="mailto:krishnapdbashyal23@gmail.com">email</a></p>
       <p class="quip">I love writing code while my AI agents solve today's Wordle.
         <span class="tiles" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i></i><i class="g"></i></span></p>
-      <a class="cta" href="#work">Unroll the work</a>
+      <a class="cta only-playful" href="#work">Unroll the work</a>
     </div>
-    <ul class="pro-stats only-pro" aria-label="Project facts">
-      <li><b>223</b><span>server tests behind Catino</span></li>
-      <li><b>108</b><span>NUnit tests in Line Ready</span></li>
-      <li><b>SHA-256</b><span>commit and reveal, checkable</span></li>
-      <li><b>2</b><span>live demos you can play below</span></li>
-    </ul>
   </section>
 
   <!-- Himalayan ridge at sunrise -->
@@ -204,15 +207,16 @@
   <div class="dhaka" aria-hidden="true"></div>
   <section id="work" class="scroll">
     <h2 class="section-title"><span class="dev">कार्य</span> Work</h2>
-    <p class="section-note">Each panel ends in a stamp. A stamp only says VERIFIABLE if you can check the claim yourself.</p>
+    <p class="section-note only-playful">Each panel ends in a stamp. A stamp only says VERIFIABLE if you can check the claim yourself.</p>
+    <p class="section-note only-pro">"Verifiable" means the code is public and you can check the claim yourself. Private repositories are marked as prototypes.</p>
 
-    <article class="panel reveal">
+    <article class="panel reveal" id="catino">
       <div class="num" aria-hidden="true">१</div>
       <div class="body">
         <h3>Catino</h3>
         <p class="tag">A crash game where the crash is a cat getting distracted.</p>
         <p>Up to 60 people join from their phones by scanning a QR code and bet on the same cat. Four seasons each change one rule, and the forecast shows the next three in advance.</p>
-        <h4>What it proves</h4>
+        <h4><span class="only-playful">What it proves</span><span class="only-pro">Implementation</span></h4>
         <ul>
           <li><strong>Provable fairness.</strong> The server publishes a SHA-256 seal of its secret before anyone can cash out. Every player's device adds a random seed, and the crash point is the server value XOR a hash of all seeds, so neither side can steer it.</li>
           <li><strong>Server is the source of truth.</strong> Payouts use exact decimals; the client only displays.</li>
@@ -233,65 +237,151 @@
       </div>
     </article>
 
-    <article class="panel reveal">
+    <article class="panel reveal" id="qnx">
       <div class="num" aria-hidden="true">२</div>
       <div class="body">
-        <h3>Line Ready</h3>
-        <p class="tag">A kitchen training simulation, built from the line.</p>
-        <p>A cook gets a ticket, follows a recipe spec, portions ingredients on a scale and handles an allergen constraint. A deterministic grader turns the action log into feedback that explains itself. The restaurant and menu are fictional.</p>
-        <h4>What it proves</h4>
+        <h3>Motion-triggered traffic light on QNX</h3>
+        <p class="tag">Multithreaded C controlling real GPIO hardware on a Raspberry Pi 4B running the QNX 8.0 real-time OS.</p>
+        <p>The light rests on green. When the PIR motion sensor fires, the buzzer sounds and the light cycles yellow, red and back to green, with a light sensor read alongside.</p>
+        <h4>Implementation</h4>
         <ul>
-          <li><strong>Rules separate from the engine.</strong> The domain and grader are plain C# with their own tests, outside Unity.</li>
-          <li><strong>Replayable.</strong> Player actions are recorded as a log and the plate is rebuilt from it, which is what makes grading explainable.</li>
-          <li><strong>End to end, partly built.</strong> Interaction → rules → event → backend (built) → SQL metrics and dashboard (next).</li>
+          <li><strong>Three POSIX threads.</strong> One polls the PIR sensor, one polls the light sensor and one drives the LEDs and buzzer.</li>
+          <li><strong>Shared state behind a semaphore.</strong> A small counting semaphore written for the project keeps readings from being half-written between threads.</li>
+          <li><strong>Direct hardware.</strong> Six GPIO pins configured and driven through QNX's Raspberry Pi GPIO library.</li>
         </ul>
-        <p class="meta">Unity 6 &middot; C# &middot; FastAPI and SQLite backend &middot; a training prototype, not validated training software</p>
-        <ul class="evidence" aria-label="Evidence for Line Ready">
-          <li>Code: private repository, walkthrough on request</li>
-          <li>108 NUnit tests</li>
-          <li>Fictional menu spec only</li>
-          <li>Screenshots: coming soon</li>
+        <p class="meta">C &middot; QNX 8.0 &middot; POSIX threads &middot; Raspberry Pi 4B &middot; GPIO</p>
+        <ul class="evidence" aria-label="Evidence for the traffic light">
+          <li><a href="https://github.com/Krishnabasyal23/asnpi" rel="noopener">Source and wiring table</a></li>
         </ul>
       </div>
       <div class="seal">
-        <div class="stamp wip" role="img" aria-label="Status: in progress"><span>In progress</span></div>
-        <p class="proof">Done: action log and replay, explainable grader, ticket rail, allergen scenario, Learn and Practice shifts, event backend. Next: event queue and SQL dashboard.</p>
+        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
       </div>
     </article>
 
-    <article class="panel reveal">
+    <article class="panel reveal" id="heard-chef">
       <div class="num" aria-hidden="true">३</div>
       <div class="body">
-        <h3>FairDraw</h3>
-        <p class="tag">Pick a winner in a way anyone can verify.</p>
-        <p>Commit to the entrant list and the rules before a fixed future public randomness round, then map that round's value to an entrant with a specified, unbiased algorithm. Catino's fairness idea, without the game.</p>
-        <p class="meta">Short build planned for November 2026</p>
+        <h3>Heard, Chef! <span class="sub-name">(Line Ready)</span></h3>
+        <p class="tag">A kitchen-line training simulation with an explainable grader and an analytics backend.</p>
+        <p>A cook takes a ticket, scoops ingredients onto a scale, handles allergy constraints and gets a 0 to 3 star grade per plate with the reason for every lost star. Each attempt is logged as an anonymised event that feeds SQL metrics and a manager report. A Studio editor lets a manager change and publish recipes. The restaurant and menu are fictional.</p>
+        <h4>Implementation</h4>
+        <ul>
+          <li><strong>Rules outside the engine.</strong> The domain model and grader are plain C#, tested outside Unity; the plate is rebuilt from the action log, which is what makes the grade explainable.</li>
+          <li><strong>Data-driven levels.</strong> Training sections are generated from the menu spec, so a new dish needs no code.</li>
+          <li><strong>Backend.</strong> Python API on SQLite with role-based tokens for the Studio; one restaurant cannot read another's recipes. About 400 backend tests.</li>
+        </ul>
+        <p class="meta">Unity 6 &middot; C# &middot; Python &middot; SQLite &middot; pytest &middot; NUnit &middot; a training prototype, not validated training software</p>
+        <ul class="evidence" aria-label="Evidence for Heard, Chef!">
+          <li>Code: private repository, walkthrough on request</li>
+          <li>585 commits</li>
+          <li>Fictional menu only</li>
+        </ul>
       </div>
       <div class="seal">
-        <div class="stamp plan" role="img" aria-label="Status: planned"><span>Planned</span></div>
+        <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
+        <p class="proof">Working end to end: game, event backend, SQL report and Studio. Not public yet, so the claims here can be shown in a walkthrough rather than checked from a link.</p>
       </div>
     </article>
 
     <article class="panel reveal">
       <div class="num" aria-hidden="true">४</div>
       <div class="body">
-        <h3>DineSafe Atlas</h3>
-        <p class="tag">One question about Toronto restaurant inspections.</p>
-        <p>An analysis of the city's open inspection data with a reproducible extract, documented missingness, denominators on every number and a small dashboard. Narrow on purpose, not a generic map.</p>
-        <p class="meta">SQL &middot; pandas &middot; planned for December 2026</p>
+        <h3>Order Check</h3>
+        <p class="tag">Reads a client's order email, extracts the fields verbatim and refuses to guess.</p>
+        <p>Every extracted value is a slice of the original email text, never rewritten. Missing or ambiguous fields are flagged (an email that says "at 8" gets "8 am or 8 pm?"), a request to the client is drafted, and the server keeps the order on hold until a dispatcher reviews it. Built as a prototype for the Brampton AI Innovator Challenge, on synthetic data.</p>
+        <h4>Implementation</h4>
+        <ul>
+          <li><strong>Rule-based parser.</strong> Regex extraction with explicit missing and ambiguous states instead of a model that might fill gaps.</li>
+          <li><strong>Hold enforced on the server.</strong> The review step is a server rule, not a UI convention.</li>
+          <li><strong>Locked down.</strong> Passcode-protected API with a host allow-list; Docker image and Render config.</li>
+        </ul>
+        <p class="meta">Python &middot; FastAPI &middot; SQLite &middot; Vite frontend &middot; Docker &middot; about 50 pytest tests</p>
+        <ul class="evidence" aria-label="Evidence for Order Check">
+          <li>Code: private repository, walkthrough on request</li>
+          <li>Synthetic data only</li>
+        </ul>
       </div>
       <div class="seal">
-        <div class="stamp plan" role="img" aria-label="Status: planned"><span>Planned</span></div>
+        <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
       </div>
     </article>
 
     <article class="panel reveal">
       <div class="num" aria-hidden="true">५</div>
       <div class="body">
-        <h3>Receipt Index</h3>
-        <p class="tag">A personal grocery price index.</p>
-        <p>Collecting receipts now and analysing later: normalising messy items, price per unit, a weighted personal index, compared against the national statistics series.</p>
-        <p class="meta">Collection phase only; analysis once there is enough history</p>
+        <h3>Focus Cat</h3>
+        <p class="tag">A browser extension that gives Instagram a 10-minute budget, enforced by a cat.</p>
+        <p>The cat peeks in at 8 minutes and closes the tab at 10. The budget survives closing and reopening the tab and refills after 30 minutes away. Time only counts while the tab is active, the window is focused and the screen is unlocked.</p>
+        <h4>Implementation</h4>
+        <ul>
+          <li><strong>Pure state module.</strong> The timer logic (start, checkpoint, recover, snooze, close) is separate from the browser APIs, so it is tested with Node's built-in test runner.</li>
+          <li><strong>Abuse limits.</strong> Snooze works once an hour.</li>
+        </ul>
+        <p class="meta">JavaScript &middot; Chrome/Edge extension (Manifest V3) &middot; node:test, 14 tests</p>
+      </div>
+      <div class="seal">
+        <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
+      </div>
+    </article>
+
+    <article class="panel reveal" id="dinesafe">
+      <div class="num" aria-hidden="true">६</div>
+      <div class="body">
+        <h3>DineSafe Atlas</h3>
+        <p class="tag">Which deficiency categories separate a Conditional Pass from a Pass in Toronto restaurant inspections?</p>
+        <p>The city's open DineSafe data (123,627 rows) is cleaned into a two-table SQLite database: 82,949 inspections and 78,028 deficiencies, with two deficiency coding schemes merged and none left unmapped. Inspections with no deficiency fields are treated as real passes, not bad data.</p>
+        <p class="meta">Python &middot; pandas &middot; SQLite &middot; pytest &middot; next: the SQL queries and one chart that answer the question</p>
+      </div>
+      <div class="seal">
+        <div class="stamp wip" role="img" aria-label="Status: in progress"><span>In progress</span></div>
+      </div>
+    </article>
+    <div class="panel single reveal">
+      <div class="body">
+        <h3>Also on GitHub</h3>
+        <ul class="more-work">
+          <li><a href="https://github.com/Krishnabasyal23/file-hosting" rel="noopener">Secure file hosting</a>: Node.js and Express with MongoDB, hashed passwords, JWT login, owner-only downloads and rate limiting.</li>
+          <li><a href="https://github.com/Krishnabasyal23/Asn4" rel="noopener">Image hosting server</a>: an Express API for named PNG upload and retrieval with a React search page.</li>
+          <li><a href="https://github.com/Krishnabasyal23/neetcode-submissions" rel="noopener">Data structures and algorithms</a>: solved NeetCode problems in Python.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="dhaka" aria-hidden="true"></div>
+  <!-- Research: stated as what exists now. Stamps follow the same rule as the Work panels. -->
+  <section id="research" class="scroll">
+    <h2 class="section-title"><span class="dev">खोज</span> Research</h2>
+    <p class="section-note">Systems and computer vision work beyond coursework. Each item says how far along it is.</p>
+    <article class="panel reveal">
+      <div class="body">
+        <h3>Operating system performance on Raspberry Pi</h3>
+        <p class="tag">A comparative benchmark of operating systems on the same Raspberry Pi hardware.</p>
+        <p>A C load generator runs the same workloads across several benchmark categories on each OS, with controls and repeated trials so differences come from the OS and not from the run. Setting up the boards, including QNX 8.0, is the hands-on systems side of this work.</p>
+        <p class="meta">C &middot; Raspberry Pi &middot; QNX 8.0 &middot; Linux &middot; benchmarking methodology</p>
+      </div>
+      <div class="seal">
+        <div class="stamp wip" role="img" aria-label="Status: in progress"><span>In progress</span></div>
+      </div>
+    </article>
+    <article class="panel reveal">
+      <div class="body">
+        <h3>Vision robustness under thermal fog</h3>
+        <p class="tag">How well do image models hold up when thermal fog degrades the input?</p>
+        <p>An investigation into image robustness: degrade images with thermal fog at controlled levels and measure how a vision model's predictions change as visibility drops.</p>
+        <p class="meta">Python &middot; computer vision &middot; image processing &middot; model robustness evaluation</p>
+      </div>
+      <div class="seal">
+        <div class="stamp plan" role="img" aria-label="Status: early stage"><span>Early stage</span></div>
+      </div>
+    </article>
+    <article class="panel reveal">
+      <div class="body">
+        <h3>Edge vs. centralized anomaly detection</h3>
+        <p class="tag">Thesis plan: detecting faults from OS-level metrics on a five-node Raspberry Pi cluster.</p>
+        <p>Inject faults such as CPU hogs and thermal throttling, collect OS metrics on every node, and compare detecting anomalies on each node against detecting them centrally.</p>
+        <p class="meta">Raspberry Pi 4 cluster &middot; Linux &middot; anomaly detection &middot; Python</p>
       </div>
       <div class="seal">
         <div class="stamp plan" role="img" aria-label="Status: planned"><span>Planned</span></div>
@@ -303,22 +393,29 @@
   <!-- Skills: only what the projects above actually use, split from what is next -->
   <section id="skills" class="scroll">
     <h2 class="section-title"><span class="dev">सीप</span> Skills</h2>
-    <p class="section-note">Grouped by evidence: what the projects above already use, and what the next ones will.</p>
+    <p class="section-note">Grouped by area. Each one is used in the work above.</p>
     <div class="panel single reveal">
-      <div class="body skills">
+      <div class="body skills skills-3">
         <div>
-          <h4>In use</h4>
+          <h4>Software engineering</h4>
           <ul class="chips">
-            <li>C#</li><li>Unity 6</li><li>Python</li><li>Git &amp; GitHub</li>
-            <li>SQL (SQLite, migrations)</li><li>Unit testing (pytest, NUnit)</li><li>SHA-256 commit and reveal</li>
-            <li>Rules engines kept separate from the UI</li>
+            <li>Python</li><li>Java</li><li>C#</li><li>JavaScript</li><li>SQL</li>
+            <li>FastAPI</li><li>Node.js / Express</li><li>Unity 6</li><li>SQLite</li><li>MongoDB</li>
+            <li>pytest &middot; NUnit</li><li>Docker</li><li>Git &amp; GitHub</li><li>Data structures &amp; algorithms</li>
           </ul>
         </div>
         <div>
-          <h4>Applying next</h4>
-          <ul class="chips soft">
-            <li>pandas</li><li>Open-data analysis</li>
-            <li>Dashboards</li><li>Data cleaning</li>
+          <h4>Embedded and systems</h4>
+          <ul class="chips">
+            <li>C</li><li>QNX 8.0</li><li>Raspberry Pi</li><li>GPIO and sensors</li>
+            <li>POSIX threads</li><li>Semaphores</li><li>Linux</li><li>Benchmarking</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Data and applied AI</h4>
+          <ul class="chips">
+            <li>pandas</li><li>Data cleaning</li><li>SQL metrics and reports</li>
+            <li>Computer vision</li><li>Image processing</li><li>Model robustness</li>
           </ul>
         </div>
       </div>
@@ -397,7 +494,7 @@
     <div class="panel single reveal">
       <div class="body">
         <h3>Algoma University</h3>
-        <p class="tag">Bachelor of Computer Science &middot; Dec 2026</p>
+        <p class="tag">Bachelor of Computer Science &middot; expected 2027</p>
       </div>
     </div>
   </section>
@@ -409,9 +506,9 @@
     <div class="panel reveal single has-plate">
       <div class="body">
         <p class="only-playful">Like the inscription at the foot of a paubha, this is who made the work and why.</p>
-        <p class="only-pro">A short note on who built this work and why.</p>
-        <p>I'm a Computer Science graduate who has worked the line in commercial kitchens. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
-        <p>I'm looking for a junior IT or data role where that habit is useful.</p>
+                <p class="only-playful">I'm a Computer Science student who has worked the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
+        <p class="only-pro">The fastest way to reach me is email. The resume has the full picture; the code is on GitHub.</p>
+        <p class="only-pro"><a href="mailto:krishnapdbashyal23@gmail.com">krishnapdbashyal23@gmail.com</a> &middot; <a href="assets/Krishna_Bashyal_Resume.pdf">Resume (PDF)</a></p>
         <span class="chop" role="img" aria-label="Red seal meaning verified">验</span>
         <p class="meta links">
           <a href="https://github.com/Krishnabasyal23" rel="noopener">GitHub</a>
