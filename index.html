@@ -185,7 +185,7 @@
       <div class="bio">
         <p>Hi! I'm a computer science student at Algoma University in Ontario. I like building games and the systems underneath them: game servers, real-time code on small hardware, and the tests that keep both honest.</p>
         <p>On <a href="#catino">Catino</a>, a crash game up to 60 people play from their phones, I wrote most of the v2 server and its 223 tests. <a href="#heard-chef">Heard, Chef!</a> is my kitchen-line game that grades every plate and explains each lost star. Closer to the metal, I've written multithreaded C for a <a href="#qnx">Raspberry Pi running QNX</a>.</p>
-        <p>Lately I've been pulling toward data science. Right now that means <a href="#dinesafe">Toronto's restaurant inspection records</a>: 123,627 rows cleaned into SQLite, and the questions they can answer.</p>
+        <p>Lately I've been pulling toward data science. Right now that means <a href="#dinesafe">Toronto's restaurant inspection records</a>: 123,627 rows cleaned into SQLite and queried to find which problems turn a pass into a conditional pass.</p>
       </div>
       <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
       <p class="hero-links only-pro"><a href="assets/Krishna_Bashyal_Resume.pdf">resume</a><a href="https://github.com/Krishnabasyal23" rel="noopener">github</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener">linkedin</a><a href="mailto:krishnapdbashyal23@gmail.com">email</a></p>
@@ -330,11 +330,13 @@
       <div class="body">
         <h3>DineSafe Atlas</h3>
         <p class="tag">Which deficiency categories separate a Conditional Pass from a Pass in Toronto restaurant inspections?</p>
-        <p>The city's open DineSafe data (123,627 rows) is cleaned into a two-table SQLite database: 82,949 inspections and 78,028 deficiencies, with two deficiency coding schemes merged and none left unmapped. Inspections with no deficiency fields are treated as real passes, not bad data.</p>
-        <p class="meta">Python &middot; pandas &middot; SQLite &middot; pytest &middot; next: the SQL queries and one chart that answer the question</p>
+        <p>The city's open DineSafe data (123,627 rows) is cleaned into a two-table SQLite database: 82,949 inspections and 78,028 deficiencies, with two deficiency coding schemes merged and none left unmapped. Five SQL queries then compare pass and conditional-pass inspections, counting each inspection once.</p>
+        <p>The answer: no inspection with a pest control or food temperature finding got a plain pass. Food protection, hygiene and food-contact sanitation each appear in about 43% of conditional passes, three to six times their rate in passes. General cleaning is the most common finding everywhere and doesn't separate the two. Part of this is built into the rules: a conditional pass means an inspector made a significant or crucial finding.</p>
+        <figure class="shot"><img src="assets/dinesafe-chart.png" width="1500" height="840" loading="lazy" alt="Dot chart comparing, for nine deficiency categories, the share of pass and conditional-pass inspections citing each. Pest control and food temperature are 0% in passes and 42% and 24% in conditional passes."><figcaption>Share of inspections citing each category, passes with a deficiency (32,407) against conditional passes (4,950).</figcaption></figure>
+        <p class="meta">Python &middot; pandas &middot; SQLite &middot; matplotlib &middot; pytest &middot; repository private for now</p>
       </div>
       <div class="seal">
-        <div class="stamp wip" role="img" aria-label="Status: in progress"><span>In progress</span></div>
+        <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
       </div>
     </article>
     <div class="panel single reveal">
