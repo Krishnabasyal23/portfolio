@@ -130,7 +130,7 @@ h1 { margin: 4px 0 14px; font: 700 clamp(48px, 9vw, 88px)/1 var(--serif); color:
 /* panels: parchment inside a gold double frame */
 .panel {
   position: relative;
-  display: grid; grid-template-columns: 56px 1fr 190px; gap: 24px;
+  display: grid; grid-template-columns: 1fr 190px; gap: 24px;
   margin-bottom: 52px; padding: 30px 28px;
   color: var(--ink);
   background: var(--paper);
@@ -139,6 +139,7 @@ h1 { margin: 4px 0 14px; font: 700 clamp(48px, 9vw, 88px)/1 var(--serif); color:
   box-shadow: inset 0 0 50px rgba(120, 80, 30, .35), 0 10px 30px rgba(0, 0, 0, .4);
 }
 .panel.single { grid-template-columns: 1fr; }
+.panel:has(> .num) { grid-template-columns: 56px 1fr 190px; } /* only numbered Work panels get the numeral column */
 .num { font: 46px/1 var(--dev); color: var(--vermilion); }
 .panel h3 { margin: 0; font: 700 30px/1.15 var(--serif); }
 .tag { margin: 2px 0 12px; font: italic 500 18px var(--serif); color: var(--indigo); }
@@ -177,7 +178,7 @@ footer p { max-width: 640px; margin: 0 auto; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
   .lede { margin-inline: auto; }
-  .panel { grid-template-columns: 1fr; gap: 14px; padding: 26px 22px; }
+  .panel, .panel:has(> .num) { grid-template-columns: 1fr; gap: 14px; padding: 26px 22px; }
   .num { font-size: 34px; }
   .seal { flex-direction: row; text-align: left; }
   .stamp { width: 112px; height: 112px; flex: none; font-size: 12px; letter-spacing: .06em; }
@@ -460,6 +461,9 @@ html.has-intro .curtain-intro { display: grid; }
 .evidence li { padding: 3px 10px; color: #4a3a2c; border: 1px solid var(--gold-dim); border-radius: 999px; }
 .evidence a { color: var(--vermilion); font-weight: 500; text-underline-offset: 2px; }
 .shot { margin: 16px 0 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.shots .shot:first-child { grid-column: 1 / -1; }
+@media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
 .shot img { display: block; width: 100%; height: auto; border: 3px double var(--gold-dim); border-radius: 3px; }
 .shot figcaption { margin-top: 6px; font-size: 13px; color: #5a4636; }
 
