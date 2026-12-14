@@ -6,3 +6,10 @@ CLAUDE.local.md
 .DS_Store
 Thumbs.db
 .playwright-mcp/
+
+# working notes and design-tool files stay local
+CLAUDE.md
+DESIGN.md
+PRODUCT.md
+.impeccable/
+docs/
