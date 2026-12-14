@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Krishna Bashyal — Software and applied computing</title>
-  <meta name="description" content="Krishna Bashyal, Computer Science student at Algoma University. Software, embedded systems on Raspberry Pi and QNX, and computer vision. Projects with tests and checkable claims.">
+  <meta name="description" content="Krishna Bashyal, software developer in Ontario. Game servers, data analysis, embedded systems on Raspberry Pi and QNX, and computer vision. Projects with tests and checkable claims.">
   <meta property="og:title" content="Krishna Bashyal — Software and applied computing">
   <meta property="og:description" content="Software, embedded systems and computer vision. Projects with tests and checkable claims.">
   <meta property="og:type" content="website">
@@ -183,7 +183,7 @@
       <p class="pro-sub only-pro">Computer Science &middot; Algoma University &middot; graduating 2027</p>
       <p class="lede only-playful">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
       <div class="bio">
-        <p>Hi! I'm in Ontario, and I build games and the systems underneath them, like the <a href="#catino">Catino</a> game server and the <a href="#kivost">KIVOST</a> kitchen trainer. Lately I'm moving toward data science, starting with <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
+        <p>Hi! I'm in Ontario, and I build games and the systems underneath them, like the <a href="#catino">Catino</a> game server and the <a href="#kivost">KIVOST</a> kitchen trainer. I also do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
       </div>
       <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
       <p class="hero-links only-pro"><a href="assets/Krishna_Bashyal_Resume.pdf">resume</a><a href="https://github.com/Krishnabasyal23" rel="noopener">github</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener">linkedin</a><a href="mailto:krishnapdbashyal23@gmail.com">email</a></p>
@@ -238,7 +238,7 @@
     <article class="panel reveal" id="kivost">
       <div class="num" aria-hidden="true">२</div>
       <div class="body">
-        <h3>KIVOST <span class="sub-name">(formerly Heard, Chef!)</span></h3>
+        <h3>KIVOST <span class="sub-name">(kitchen training)</span></h3>
         <p class="tag">A kitchen training system: managers set the recipes, cooks practise them in a 3D kitchen, and a grader explains every plate.</p>
         <p>A manager uploads a kitchen manual, approves the recipes Manager Studio drafts from it and publishes them as a training pack. Cooks join by invitation and work a 3D line: tickets on the rail, portions on a scale, allergy orders, clean hands and boards, stock from the walk-in. Each plate gets a grade with the reason for every lost point, and results reach the manager's dashboard. Short Academy lessons teach each dish first. The menu and manuals are fictional.</p>
         <h4>Implementation</h4>
@@ -246,9 +246,8 @@
           <li><strong>One grader, shared contracts.</strong> The simulator, Studio and Academy meet at two JSON contracts (the training pack and the attempt result). The grader is plain C#, a pure function of the action log and a versioned menu spec, tested outside Unity.</li>
           <li><strong>Studio backend.</strong> FastAPI on PostgreSQL or SQLite with hand-written migrations, invitation-based accounts and per-restaurant isolation in every query. Uploads with active content are refused.</li>
           <li><strong>Tests.</strong> 488 backend tests and 939 Unity EditMode tests, all passing (14 Dec 2026). The grader is deterministic: the same actions on the same menu always get the same grade.</li>
-          <li><strong>How it was built.</strong> I designed the architecture, wrote the specs and rules, and reviewed every change; AI coding agents wrote much of the code under those rules.</li>
         </ul>
-        <p class="meta">Unity 6 &middot; C# &middot; Python &middot; FastAPI &middot; PostgreSQL &middot; TypeScript &middot; pytest &middot; NUnit &middot; a training prototype, not validated training software</p>
+        <p class="meta">Unity 6 &middot; C# &middot; Python &middot; FastAPI &middot; PostgreSQL &middot; TypeScript &middot; pytest &middot; NUnit</p>
         <ul class="evidence" aria-label="Evidence for KIVOST">
           <li><a href="https://kivost.pages.dev/" rel="noopener">Site</a></li>
           <li><a href="https://kivost.pages.dev/play/" rel="noopener">Play the simulator</a></li>
@@ -264,7 +263,7 @@
       </div>
       <div class="seal">
         <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
-        <p class="proof">A student prototype with a fictional menu, not certified training. You can play it from the links; the code is private, so the internals are shown in a walkthrough rather than checked from a link.</p>
+        <p class="proof">Play it from the links. The code is private; I walk through it on request.</p>
       </div>
     </article>
 
@@ -278,9 +277,10 @@
         <ul>
           <li><strong>Rule-based parser.</strong> Regex extraction with explicit missing and ambiguous states instead of a model that might fill gaps.</li>
           <li><strong>Hold enforced on the server.</strong> The review step is a server rule, not a UI convention.</li>
+          <li><strong>Measured.</strong> 808 of 876 fields (92.2%) extracted correctly with no dangerous errors across 73 emails, 60 of them held out.</li>
           <li><strong>Locked down.</strong> Passcode-protected API with a host allow-list; Docker image and Render config.</li>
         </ul>
-        <p class="meta">Python &middot; FastAPI &middot; SQLite &middot; Vite frontend &middot; Docker &middot; about 50 pytest tests</p>
+        <p class="meta">Python &middot; FastAPI &middot; SQLite &middot; Vite frontend &middot; Docker &middot; 132 pytest tests</p>
         <ul class="evidence" aria-label="Evidence for Order Check">
           <li>Code: private repository, walkthrough on request</li>
           <li>Synthetic data only</li>
@@ -348,17 +348,6 @@
     </article>
     <article class="panel reveal">
       <div class="body">
-        <h3>Vision robustness under thermal fog</h3>
-        <p class="tag">How well do image models hold up when thermal fog degrades the input?</p>
-        <p>An investigation into image robustness: degrade images with thermal fog at controlled levels and measure how a vision model's predictions change as visibility drops.</p>
-        <p class="meta">Python &middot; computer vision &middot; image processing &middot; model robustness evaluation</p>
-      </div>
-      <div class="seal">
-        <div class="stamp plan" role="img" aria-label="Status: early stage"><span>Early stage</span></div>
-      </div>
-    </article>
-    <article class="panel reveal">
-      <div class="body">
         <h3>Edge vs. centralized anomaly detection</h3>
         <p class="tag">Detecting faults from OS-level metrics on a five-node Raspberry Pi cluster.</p>
         <p>Inject faults such as CPU hogs and thermal throttling, collect OS metrics on every node, and compare detecting anomalies on each node against detecting them centrally.</p>
@@ -408,7 +397,7 @@
   <section id="play" class="scroll">
     <h2 class="section-title"><span class="dev">खेल</span> <span class="only-playful">Play</span><span class="only-pro">Demos</span></h2>
     <p class="section-note only-playful">A pocket Catino. Cash out before the cat spots the butterfly. No money, no accounts, same idea as the real game: seal first, reveal after.</p>
-    <p class="section-note only-pro">Two small interactive demos: a commit-and-reveal round you can verify yourself, and a ticket grader that explains each miss. No money, no accounts.</p>
+    <p class="section-note only-pro">Two interactive demos: a commit-and-reveal round you can verify yourself, and a ticket grader that explains each miss. No money, no accounts.</p>
     <div class="panel single reveal" id="game">
       <div class="body">
         <div class="track" aria-hidden="true">
@@ -462,12 +451,39 @@
     <h2 class="section-title"><span class="dev">अनुभव</span> Experience</h2>
     <div class="panel single reveal">
       <div class="body">
+        <h3>Teaching assistant, Operating Systems</h3>
+        <p class="tag">Algoma University &middot; September to December 2026</p>
+      </div>
+    </div>
+    <div class="panel single reveal">
+      <div class="body">
         <h3>Administrative assistant</h3>
         <p class="tag">Alcoms, Algoma Computer Science Society &middot; January 2025 to present</p>
         <ul>
           <li>Plan and run the society's events, from coding nights and workshops to guest talks: booking rooms, lining up volunteers and keeping things on schedule.</li>
           <li>Keep member sign-ups, records and announcements up to date and answer questions from members.</li>
           <li>Act as the link between the executive team, members and university staff.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel single reveal">
+      <div class="body">
+        <h3>Server and game developer</h3>
+        <p class="tag">Catino, four-person team project &middot; October 2026 to present</p>
+        <ul>
+          <li>Wrote 92 of the 103 commits on the version 2 game server and built the Unity client that up to 60 players join by QR code.</li>
+          <li>Designed the provably fair round: the server publishes a SHA-256 commitment before betting closes and every player adds a seed.</li>
+          <li>Added wallets with a transaction ledger, 10 database migrations, 223 pytest tests and a load test driving 60 simulated phones.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel single reveal">
+      <div class="body">
+        <h3>Participant</h3>
+        <p class="tag">Brampton AI Innovator Challenge &middot; November 2026</p>
+        <ul>
+          <li>Built Order Check for the challenge: a FastAPI service that turns a client's order email into 12 checked fields and holds the order until a dispatcher approves it.</li>
+          <li>Scored 92.2% field accuracy with no dangerous errors on 73 test emails, 60 of them held out, backed by 132 tests.</li>
         </ul>
       </div>
     </div>
@@ -487,7 +503,7 @@
     <div class="panel reveal single has-plate">
       <div class="body">
         <p class="only-playful">Like the inscription at the foot of a paubha, this is who made the work and why.</p>
-                <p class="only-playful">I'm a Computer Science student who has worked the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
+                <p class="only-playful">I've worked the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
         <p class="only-pro">The fastest way to reach me is email. The resume has the full picture; the code is on GitHub.</p>
         <p class="only-pro"><a href="mailto:krishnapdbashyal23@gmail.com">krishnapdbashyal23@gmail.com</a> &middot; <a href="assets/Krishna_Bashyal_Resume.pdf">Resume (PDF)</a></p>
         <span class="chop" role="img" aria-label="Red seal meaning verified">验</span>

@@ -402,7 +402,7 @@ const passport = (() => {
     { id: "play", label: "Played", hint: "Finish a round of Pocket Catino", color: "#1f2f5c", tilt: "6deg" },
     { id: "cat", label: "Purred", hint: "Pet the cat in the colophon", color: "#6b3a8a", tilt: "-6deg" },
     { id: "reach", label: "Reached", hint: "Scroll down to the colophon", color: "#6b4f0e", tilt: "4deg" },
-    { id: "momo", label: "Folded", hint: "Serve 3 momos in Momo Rush", color: "#8a2e5a", tilt: "-5deg" },
+    { id: "momo", label: "Folded", hint: "Serve 3 momo in Momo Rush", color: "#8a2e5a", tilt: "-5deg" },
   ];
   const VISA_AT = 5; // the visa needs any five stamps, so nobody has to find every one
   let got = {};
