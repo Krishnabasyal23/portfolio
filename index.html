@@ -317,10 +317,15 @@
         <p>The city's open DineSafe data (123,627 rows) is cleaned into a two-table SQLite database: 82,949 inspections and 78,028 deficiencies, with two deficiency coding schemes merged and none left unmapped. Five SQL queries then compare pass and conditional-pass inspections, counting each inspection once.</p>
         <p>The answer: no inspection with a pest control or food temperature finding got a plain pass. Food protection, hygiene and food-contact sanitation each appear in about 43% of conditional passes, three to six times their rate in passes. General cleaning is the most common finding everywhere and doesn't separate the two. Part of this is built into the rules: a conditional pass means an inspector made a significant or crucial finding.</p>
         <figure class="shot"><img src="assets/dinesafe-chart.png" width="1500" height="840" loading="lazy" alt="Dot chart comparing, for nine deficiency categories, the share of pass and conditional-pass inspections citing each. Pest control and food temperature are 0% in passes and 42% and 24% in conditional passes."><figcaption>Share of inspections citing each category, passes with a deficiency (32,407) against conditional passes (4,950).</figcaption></figure>
-        <p class="meta">Python &middot; pandas &middot; SQLite &middot; matplotlib &middot; pytest &middot; repository private for now</p>
+        <p class="meta">Python &middot; pandas &middot; SQLite &middot; matplotlib &middot; pytest</p>
+        <ul class="evidence" aria-label="Evidence for DineSafe Atlas">
+          <li><a href="https://github.com/Krishnabasyal23/dinesafe-atlas" rel="noopener">Repository</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/dinesafe-atlas#re-run-it" rel="noopener">Re-run steps</a></li>
+        </ul>
       </div>
       <div class="seal">
-        <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
+        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
+        <p class="proof">Proof: the repository downloads the city data and rebuilds every number and the chart, and its tests check the counts.</p>
       </div>
     </article>
   </section>
