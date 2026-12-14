@@ -205,7 +205,7 @@ const portalFx = (() => {
     const spin = (t / 1000) * 1.6;
     const n = (spawnRate(t) * dt) / 1000 * s.reveal;
     for (let i = 0; i < n + Math.random(); i++) {
-      if (parts.length > 450) break;
+      if (parts.length > 260) break;
       const a = spin + Math.random() * TAU * s.reveal;
       const speed = 40 + Math.random() * 110;
       parts.push({
@@ -226,9 +226,13 @@ const portalFx = (() => {
     ctx.lineWidth = width;
     ctx.setLineDash(dash);
     ctx.lineCap = "round";
-    ctx.strokeStyle = `rgba(255,179,71,${alpha})`;
     ctx.beginPath();
     ctx.arc(cx, cy, R, rot, rot + TAU * reveal);
+    ctx.strokeStyle = `rgba(255,138,31,${alpha * 0.3})`;
+    ctx.lineWidth = width * 3.5; // glow, drawn as a wider faint stroke because shadowBlur is too slow
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(255,179,71,${alpha})`;
+    ctx.lineWidth = width;
     ctx.stroke();
     ctx.restore();
   };
@@ -257,8 +261,6 @@ const portalFx = (() => {
       ctx.beginPath(); ctx.arc(cx, cy, s.R, 0, TAU); ctx.fill();
     }
     ctx.globalCompositeOperation = "lighter";
-    ctx.shadowColor = "#ff8a1f";
-    ctx.shadowBlur = 14;
     ring(s.R, 4, [6, 10, 60, 10], spin * 1.6, s.reveal, s.alpha);
     ring(s.R * 0.82, 2.5, [3, 8], -spin * 2.2, s.reveal, s.alpha);
     ring(s.R * 0.64, 3, [26, 12, 4, 12], spin * 2.8, s.reveal, s.alpha);
@@ -268,17 +270,16 @@ const portalFx = (() => {
     polygon(s.R * 0.5, 4, spin * 0.8);
     polygon(s.R * 0.5, 4, spin * 0.8 + Math.PI / 4);
     polygon(s.R * 0.9, 24, -spin * 0.5); // a ring of small facets
-    ctx.shadowBlur = 8;
+    // One round-capped streak per spark: no per-spark blur or second path, which kept the effect at a few fps.
+    ctx.lineCap = "round";
     for (const p of parts) {
       const life = 1 - p.age / p.life;
       ctx.globalAlpha = life * s.alpha;
-      ctx.strokeStyle = ctx.fillStyle = p.color;
-      ctx.lineWidth = p.size * 0.6;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.size * (0.6 + life * 0.6);
       ctx.beginPath(); ctx.moveTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035); ctx.lineTo(p.x, p.y); ctx.stroke();
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (0.5 + life * 0.5), 0, TAU); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
   };
 
   const frame = (now) => {
@@ -299,7 +300,7 @@ const portalFx = (() => {
   };
 
   fx.reset = (x, y, jump) => {
-    dpr = window.devicePixelRatio || 1;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5); // full-screen canvas at 2-3x density costs more than it shows
     w = innerWidth; h = innerHeight;
     portalCanvas.width = w * dpr; portalCanvas.height = h * dpr;
     baseR = Math.max(90, Math.min(170, Math.min(w, h) * 0.22));

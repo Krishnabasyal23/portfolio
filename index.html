@@ -184,7 +184,7 @@
       <p class="lede only-playful">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
       <div class="bio">
         <p>Hi! I'm a computer science student at Algoma University in Ontario. I like building games and the systems underneath them: game servers, real-time code on small hardware, and the tests that keep both honest.</p>
-        <p>On <a href="#catino">Catino</a>, a crash game up to 60 people play from their phones, I wrote most of the v2 server and its 223 tests. <a href="#heard-chef">Heard, Chef!</a> is my kitchen-line game that grades every plate and explains each lost star. Closer to the metal, I've written multithreaded C for a <a href="#qnx">Raspberry Pi running QNX</a>.</p>
+        <p>On <a href="#catino">Catino</a>, a crash game up to 60 people play from their phones, I wrote most of the v2 server and its 223 tests. <a href="#kivost">KIVOST</a> is my kitchen training system: a manager turns a kitchen manual into recipes, cooks train on them in a 3D simulator, and every plate is graded with the reason for each lost point.</p>
         <p>Lately I've been pulling toward data science. Right now that means <a href="#dinesafe">Toronto's restaurant inspection records</a>: 123,627 rows cleaned into SQLite and queried to find which problems turn a pass into a conditional pass.</p>
       </div>
       <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
@@ -237,55 +237,36 @@
       </div>
     </article>
 
-    <article class="panel reveal" id="qnx">
+    <article class="panel reveal" id="kivost">
       <div class="num" aria-hidden="true">२</div>
       <div class="body">
-        <h3>Motion-triggered traffic light on QNX</h3>
-        <p class="tag">Multithreaded C controlling real GPIO hardware on a Raspberry Pi 4B running the QNX 8.0 real-time OS.</p>
-        <p>The light rests on green. When the PIR motion sensor fires, the buzzer sounds and the light cycles yellow, red and back to green, with a light sensor read alongside.</p>
+        <h3>KIVOST <span class="sub-name">(formerly Heard, Chef!)</span></h3>
+        <p class="tag">A kitchen training system: managers set the recipes, cooks practise them in a 3D kitchen, and a grader explains every plate.</p>
+        <p>A manager uploads a kitchen manual, approves the recipes Manager Studio drafts from it and publishes them as a training pack. Cooks join by invitation and work a 3D line: tickets on the rail, portions on a scale, allergy orders, clean hands and boards, stock from the walk-in. Each plate gets a grade with the reason for every lost point, and results reach the manager's dashboard. Short Academy lessons teach each dish first. The menu and manuals are fictional.</p>
         <h4>Implementation</h4>
         <ul>
-          <li><strong>Three POSIX threads.</strong> One polls the PIR sensor, one polls the light sensor and one drives the LEDs and buzzer.</li>
-          <li><strong>Shared state behind a semaphore.</strong> A small counting semaphore written for the project keeps readings from being half-written between threads.</li>
-          <li><strong>Direct hardware.</strong> Six GPIO pins configured and driven through QNX's Raspberry Pi GPIO library.</li>
+          <li><strong>One grader, shared contracts.</strong> The simulator, Studio and Academy meet at two JSON contracts (the training pack and the attempt result). The grader is plain C#, a pure function of the action log and a versioned menu spec, tested outside Unity.</li>
+          <li><strong>Studio backend.</strong> FastAPI on PostgreSQL or SQLite with hand-written migrations, invitation-based accounts and per-restaurant isolation in every query. Uploads with active content are refused.</li>
+          <li><strong>Tests.</strong> 488 backend tests and 939 Unity EditMode tests, all passing (14 Dec 2026). The grader is deterministic: the same actions on the same menu always get the same grade.</li>
+          <li><strong>How it was built.</strong> I designed the architecture, wrote the specs and rules, and reviewed every change; AI coding agents wrote much of the code under those rules.</li>
         </ul>
-        <p class="meta">C &middot; QNX 8.0 &middot; POSIX threads &middot; Raspberry Pi 4B &middot; GPIO</p>
-        <ul class="evidence" aria-label="Evidence for the traffic light">
-          <li><a href="https://github.com/Krishnabasyal23/asnpi" rel="noopener">Source and wiring table</a></li>
-        </ul>
-      </div>
-      <div class="seal">
-        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
-      </div>
-    </article>
-
-    <article class="panel reveal" id="heard-chef">
-      <div class="num" aria-hidden="true">३</div>
-      <div class="body">
-        <h3>Heard, Chef! <span class="sub-name">(Line Ready)</span></h3>
-        <p class="tag">A kitchen-line training simulation with an explainable grader and an analytics backend.</p>
-        <p>A cook takes a ticket, scoops ingredients onto a scale, handles allergy constraints and gets a 0 to 3 star grade per plate with the reason for every lost star. Each attempt is logged as an anonymised event that feeds SQL metrics and a manager report. A Studio editor lets a manager change and publish recipes. The restaurant and menu are fictional.</p>
-        <h4>Implementation</h4>
-        <ul>
-          <li><strong>Rules outside the engine.</strong> The domain model and grader are plain C#, tested outside Unity; the plate is rebuilt from the action log, which is what makes the grade explainable.</li>
-          <li><strong>Data-driven levels.</strong> Training sections are generated from the menu spec, so a new dish needs no code.</li>
-          <li><strong>Backend.</strong> Python API on SQLite with role-based tokens for the Studio; one restaurant cannot read another's recipes. About 400 backend tests.</li>
-        </ul>
-        <p class="meta">Unity 6 &middot; C# &middot; Python &middot; SQLite &middot; pytest &middot; NUnit &middot; a training prototype, not validated training software</p>
-        <ul class="evidence" aria-label="Evidence for Heard, Chef!">
+        <p class="meta">Unity 6 &middot; C# &middot; Python &middot; FastAPI &middot; PostgreSQL &middot; TypeScript &middot; pytest &middot; NUnit &middot; a training prototype, not validated training software</p>
+        <ul class="evidence" aria-label="Evidence for KIVOST">
+          <li><a href="https://kivost.pages.dev/" rel="noopener">Site</a></li>
+          <li><a href="https://kivost.pages.dev/play/" rel="noopener">Play the simulator</a></li>
+          <li><a href="https://kivost-demo.onrender.com/editor" rel="noopener">Manager Studio demo</a> (free host, can take a minute to wake)</li>
           <li>Code: private repository, walkthrough on request</li>
-          <li>585 commits</li>
           <li>Fictional menu only</li>
         </ul>
       </div>
       <div class="seal">
         <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
-        <p class="proof">Working end to end: game, event backend, SQL report and Studio. Not public yet, so the claims here can be shown in a walkthrough rather than checked from a link.</p>
+        <p class="proof">A student prototype with a fictional menu, not certified training. You can play it from the links; the code is private, so the internals are shown in a walkthrough rather than checked from a link.</p>
       </div>
     </article>
 
     <article class="panel reveal">
-      <div class="num" aria-hidden="true">४</div>
+      <div class="num" aria-hidden="true">३</div>
       <div class="body">
         <h3>Order Check</h3>
         <p class="tag">Reads a client's order email, extracts the fields verbatim and refuses to guess.</p>
@@ -308,7 +289,7 @@
     </article>
 
     <article class="panel reveal">
-      <div class="num" aria-hidden="true">५</div>
+      <div class="num" aria-hidden="true">४</div>
       <div class="body">
         <h3>Focus Cat</h3>
         <p class="tag">A browser extension that gives Instagram a 10-minute budget, enforced by a cat.</p>
@@ -326,7 +307,7 @@
     </article>
 
     <article class="panel reveal" id="dinesafe">
-      <div class="num" aria-hidden="true">६</div>
+      <div class="num" aria-hidden="true">५</div>
       <div class="body">
         <h3>DineSafe Atlas</h3>
         <p class="tag">Which deficiency categories separate a Conditional Pass from a Pass in Toronto restaurant inspections?</p>
@@ -339,16 +320,6 @@
         <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
       </div>
     </article>
-    <div class="panel single reveal">
-      <div class="body">
-        <h3>Also on GitHub</h3>
-        <ul class="more-work">
-          <li><a href="https://github.com/Krishnabasyal23/file-hosting" rel="noopener">Secure file hosting</a>: Node.js and Express with MongoDB, hashed passwords, JWT login, owner-only downloads and rate limiting.</li>
-          <li><a href="https://github.com/Krishnabasyal23/Asn4" rel="noopener">Image hosting server</a>: an Express API for named PNG upload and retrieval with a React search page.</li>
-          <li><a href="https://github.com/Krishnabasyal23/neetcode-submissions" rel="noopener">Data structures and algorithms</a>: solved NeetCode problems in Python.</li>
-        </ul>
-      </div>
-    </div>
   </section>
 
   <div class="dhaka" aria-hidden="true"></div>

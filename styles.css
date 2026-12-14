@@ -35,7 +35,6 @@ a { color: inherit; }
   padding: 10px max(16px, 4vw);
   background: rgba(74, 15, 11, .92);
   border-bottom: 2px solid var(--gold-dim);
-  backdrop-filter: blur(4px);
 }
 .mark { display: block; text-decoration: none; color: var(--gold); }
 .mark .cat { width: 34px; height: 34px; }
@@ -682,7 +681,5 @@ html[data-view="pro"] .colophon .panel p:first-child { font: 400 18px var(--sans
 .nav-btn { line-height: inherit; }
 .skills.skills-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .skills.skills-3 { grid-template-columns: 1fr; } }
-.more-work { margin: 0; padding-left: 1.1em; }
-.more-work li { margin: 0 0 8px; }
 .sub-name { font-weight: 400; opacity: .7; font-size: .8em; }
 .bio { display: none; }
