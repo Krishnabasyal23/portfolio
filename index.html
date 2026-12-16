@@ -295,14 +295,21 @@
       <div class="num" aria-hidden="true">४</div>
       <div class="body">
         <h3>Focus Cat</h3>
-        <p class="tag">A browser extension that gives Instagram a 10-minute budget, enforced by a cat.</p>
-        <p>The cat peeks in at 8 minutes and closes the tab at 10. The budget survives closing and reopening the tab and refills after 30 minutes away. Time only counts while the tab is active, the window is focused and the screen is unlocked.</p>
+        <p class="tag">A browser extension that gives distracting sites a shared time budget, enforced by a cat.</p>
+        <p>You pick the sites and the times; the default is 10 minutes on Instagram. The cat peeks in before time runs out, then pounces: it closes the tab, lies across the page, or blocks it holding a sign ("Time to lock in", "Not today"). Wave the pointer at a blocked page and the cat watches it for three seconds, then eats it with a crunch synthesised in the browser. The budget survives closing and reopening the tab and refills after time away. Time only counts while the tab is active, the window is focused and the screen is unlocked.</p>
         <h4>Implementation</h4>
         <ul>
-          <li><strong>Pure state module.</strong> The timer logic (start, checkpoint, recover, snooze, close) is separate from the browser APIs, so it is tested with Node's built-in test runner.</li>
+          <li><strong>Pure state modules.</strong> The timer logic and the settings parser are kept separate from the browser APIs, so they are tested with Node's built-in test runner.</li>
+          <li><strong>Least privilege.</strong> Host access starts at Instagram only. Each added site is an optional permission granted at save time, and the access is given back when the site is removed. Nothing leaves the browser.</li>
+          <li><strong>Hard to peel off.</strong> The overlay lives in a closed shadow DOM, and a MutationObserver restores it if it is deleted or hidden in DevTools.</li>
+          <li><strong>Tested in a real browser.</strong> Playwright drives Edge with the unpacked extension against a local placeholder page and checks the close, block and refill paths.</li>
           <li><strong>Abuse limits.</strong> Snooze works once an hour.</li>
         </ul>
-        <p class="meta">JavaScript &middot; Chrome/Edge extension (Manifest V3) &middot; node:test, 14 tests</p>
+        <p class="meta">JavaScript &middot; Chrome/Edge extension (Manifest V3) &middot; node:test, 20 tests &middot; Playwright</p>
+        <ul class="evidence" aria-label="Evidence for Focus Cat">
+          <li><a href="https://github.com/Krishnabasyal23/focus-cat" rel="noopener">Code</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/focus-cat/blob/main/PRIVACY.md" rel="noopener">Privacy policy</a></li>
+        </ul>
       </div>
       <div class="seal">
         <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
