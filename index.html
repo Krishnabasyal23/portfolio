@@ -17,7 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239b2218'/%3E%3Cpath d='M17 30L16 12L29 22ZM47 30L48 12L35 22Z' fill='%23e2b04a'/%3E%3Ccircle cx='32' cy='37' r='17' fill='%23e2b04a'/%3E%3Ccircle cx='25.5' cy='34' r='2.6' fill='%234a0f0b'/%3E%3Ccircle cx='38.5' cy='34' r='2.6' fill='%234a0f0b'/%3E%3Cpath d='M29 43Q32 46 35 43' fill='none' stroke='%234a0f0b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@300;400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%AA%8C&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 <script>
@@ -95,7 +95,7 @@
     <a class="only-pro" href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">Resume</a>
   </nav>
   <div class="view-switch" role="group" aria-label="Choose a view">
-    <button type="button" data-v="pro" aria-pressed="true">Professional</button>
+    <button type="button" data-v="pro" aria-pressed="true">Standard</button>
     <button type="button" data-v="playful" aria-pressed="false">Playful</button>
   </div>
   <svg class="cat hang" id="hang-cat" role="button" tabindex="0" aria-label="The cat, hanging upside down from the header. Activate to pet it, but not too much." hidden><use href="#cat"/></svg>
@@ -181,16 +181,45 @@
       <h1><span class="first">Krishna</span><span class="only-pro last"> Bashyal</span></h1>
       <p class="dev-name" lang="ne">कृष्ण</p>
       <p class="pro-sub only-pro">Computer Science &middot; Algoma University &middot; graduating 2027</p>
-      <p class="lede only-playful">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
+      <p class="lede only-playful">I'm in Ontario. I make games and kitchen simulators, and I dig through public data.</p>
       <div class="bio">
-        <p>Hi! I'm in Ontario, and I build games and the systems underneath them, like the <a href="#kivost">KIVOST</a> kitchen trainer and the <a href="#catino">Catino</a> game server. I also do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
+        <p>I'm in Ontario. I build games and the systems underneath them, and I do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
       </div>
       <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
-      <p class="hero-links only-pro"><a href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">resume</a><a href="https://github.com/Krishnabasyal23" rel="noopener" target="_blank">github</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener" target="_blank">linkedin</a><a href="mailto:krishnapdbashyal23@gmail.com">email</a></p>
+      <p class="hero-links only-pro"><a class="hero-cta" href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">Resume (PDF)</a><a href="https://github.com/Krishnabasyal23" rel="noopener" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:krishnapdbashyal23@gmail.com">Email</a></p>
       <p class="quip">I love writing code while my AI agents solve today's Wordle.
         <span class="tiles" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i></i><i class="g"></i></span></p>
       <a class="cta only-playful" href="#work">Unroll the work</a>
     </div>
+
+    <!-- Professional view: the projects as a street of shopfronts, each with its own painted signboard and status plate. -->
+    <nav class="street only-pro" aria-label="Projects">
+      <a class="shop" href="#kivost" style="--shop:#c42a1c">
+        <span class="sb-board">KIVOST <small>kitchen training</small></span>
+        <span class="sb-front"><img src="assets/kivost-hero.jpg" width="960" height="540" alt=""><span class="sb-shutter" aria-hidden="true"></span></span>
+        <span class="sb-plate wip">Prototype</span>
+      </a>
+      <a class="shop" href="#catino" style="--shop:#1f3f9a">
+        <span class="sb-board">Catino <small>multiplayer game</small></span>
+        <span class="sb-front"><img src="assets/catino-round.png" width="960" height="540" alt=""><span class="sb-shutter" aria-hidden="true"></span></span>
+        <span class="sb-plate ok">Verifiable</span>
+      </a>
+      <a class="shop" href="#order-check" style="--shop:#1a1714">
+        <span class="sb-board">Order Check <small>email parser</small></span>
+        <span class="sb-front sb-closed"><span class="sb-paint">92.2% of fields right</span></span>
+        <span class="sb-plate wip">Prototype</span>
+      </a>
+      <a class="shop" href="#focus-cat" style="--shop:#e3a712;--shop-ink:#1a1714;--shop-shadow:#f6d27a">
+        <span class="sb-board">Focus Cat <small>browser extension</small></span>
+        <span class="sb-front sb-closed"><svg class="sb-cat" aria-hidden="true"><use href="#cat"/></svg></span>
+        <span class="sb-plate ok">Verifiable</span>
+      </a>
+      <a class="shop" href="#dinesafe" style="--shop:#17663f">
+        <span class="sb-board">DineSafe Atlas <small>data analysis</small></span>
+        <span class="sb-front sb-light"><img src="assets/dinesafe-chart.png" width="1500" height="840" alt=""><span class="sb-shutter" aria-hidden="true"></span></span>
+        <span class="sb-plate ok">Verifiable</span>
+      </a>
+    </nav>
   </section>
 
   <!-- Himalayan ridge at sunrise -->
@@ -208,17 +237,17 @@
     <p class="section-note only-playful">Each panel ends in a stamp. A stamp only says VERIFIABLE if you can check the claim yourself.</p>
     <p class="section-note only-pro">"Verifiable" means the code is public and you can check the claim yourself. Private repositories are marked as prototypes.</p>
 
-    <article class="panel reveal" id="kivost">
+    <article class="panel reveal" id="kivost" style="--shop:#c42a1c">
       <div class="num" aria-hidden="true">१</div>
       <div class="body">
-        <h3>KIVOST <span class="sub-name">(kitchen training)</span></h3>
+        <h3>KIVOST <span class="sub-name">kitchen training</span></h3>
         <p class="tag">A kitchen training system: managers set the recipes, cooks practise them in a 3D kitchen, and a grader explains every plate.</p>
-        <p>A manager uploads a kitchen manual, approves the recipes Manager Studio drafts from it and publishes them as a training pack. Cooks join by invitation and work a 3D line: tickets on the rail, portions on a scale, allergy orders, clean hands and boards, stock from the walk-in. Each plate gets a grade with the reason for every lost point, and results reach the manager's dashboard. Short Academy lessons teach each dish first. The menu and manuals are fictional.</p>
+        <p>A manager uploads a kitchen manual and approves the recipes Manager Studio drafts from it. Cooks train on them in a 3D kitchen, and every plate gets a grade with the reason for each lost point. The menu and manuals are fictional.</p>
         <h4>Implementation</h4>
         <ul>
-          <li><strong>One grader, shared contracts.</strong> The simulator, Studio and Academy meet at two JSON contracts (the training pack and the attempt result). The grader is plain C#, a pure function of the action log and a versioned menu spec, tested outside Unity.</li>
-          <li><strong>Studio backend.</strong> FastAPI on PostgreSQL or SQLite with hand-written migrations, invitation-based accounts and per-restaurant isolation in every query. Uploads with active content are refused.</li>
-          <li><strong>Tests.</strong> 488 backend tests and 939 Unity EditMode tests, all passing (14 Dec 2026). The grader is deterministic: the same actions on the same menu always get the same grade.</li>
+          <li><strong>Tests.</strong> 488 backend and 939 Unity EditMode tests pass (14 Dec 2026).</li>
+          <li><strong>One grader.</strong> Plain C#, a pure function of the action log and a versioned menu spec, tested outside Unity.</li>
+          <li><strong>Studio backend.</strong> FastAPI on PostgreSQL with hand-written migrations and per-restaurant isolation in every query.</li>
         </ul>
         <p class="meta">Unity 6 &middot; C# &middot; Python &middot; FastAPI &middot; PostgreSQL &middot; TypeScript &middot; pytest &middot; NUnit</p>
         <ul class="evidence" aria-label="Evidence for KIVOST">
@@ -240,15 +269,15 @@
       </div>
     </article>
 
-    <article class="panel reveal" id="catino">
+    <article class="panel reveal" id="catino" style="--shop:#1f3f9a">
       <div class="num" aria-hidden="true">२</div>
       <div class="body">
-        <h3>Catino</h3>
+        <h3>Catino <span class="sub-name">multiplayer game</span></h3>
         <p class="tag">A crash game where the crash is a cat getting distracted.</p>
         <p>Up to 60 people join from their phones by scanning a QR code and bet on the same cat. Four seasons each change one rule, and the forecast shows the next three in advance.</p>
         <h4><span class="only-playful">What it proves</span><span class="only-pro">Implementation</span></h4>
         <ul>
-          <li><strong>Provable fairness.</strong> The server publishes a SHA-256 seal of its secret before anyone can cash out. Every player's device adds a random seed, and the crash point is the server value XOR a hash of all seeds, so neither side can steer it.</li>
+          <li><strong>Provable fairness.</strong> The server publishes a SHA-256 seal of its secret before anyone can cash out, and every player adds a seed, so neither side can steer the crash.</li>
           <li><strong>Server is the source of truth.</strong> Payouts use exact decimals; the client only displays.</li>
           <li><strong>Honest odds.</strong> Season bonuses default to +4%, which keeps every strategy under 100% return.</li>
         </ul>
@@ -267,17 +296,16 @@
       </div>
     </article>
 
-    <article class="panel reveal">
+    <article class="panel reveal" id="order-check" style="--shop:#1a1714">
       <div class="num" aria-hidden="true">३</div>
       <div class="body">
-        <h3>Order Check</h3>
+        <h3>Order Check <span class="sub-name">email parser</span></h3>
         <p class="tag">Reads a client's order email, extracts the fields verbatim and refuses to guess.</p>
-        <p>Every extracted value is a slice of the original email text, never rewritten. Missing or ambiguous fields are flagged (an email that says "at 8" gets "8 am or 8 pm?"), a request to the client is drafted, and the server keeps the order on hold until a dispatcher reviews it. Built as a prototype for the Brampton AI Innovator Challenge, on synthetic data.</p>
+        <p>Every value is a slice of the original email, never rewritten. Missing or ambiguous fields are flagged ("at 8" gets "8 am or 8 pm?") and the server holds the order until a dispatcher reviews it. Built for the Brampton AI Innovator Challenge on synthetic data.</p>
         <h4>Implementation</h4>
         <ul>
           <li><strong>Rule-based parser.</strong> Regex extraction with explicit missing and ambiguous states instead of a model that might fill gaps.</li>
-          <li><strong>Hold enforced on the server.</strong> The review step is a server rule, not a UI convention.</li>
-          <li><strong>Measured.</strong> 808 of 876 fields (92.2%) extracted correctly with no dangerous errors across 73 emails, 60 of them held out.</li>
+          <li><strong>Measured.</strong> 808 of 876 fields (92.2%) correct with no dangerous errors across 73 emails, 60 of them held out.</li>
           <li><strong>Locked down.</strong> Passcode-protected API with a host allow-list; Docker image and Render config.</li>
         </ul>
         <p class="meta">Python &middot; FastAPI &middot; SQLite &middot; Vite frontend &middot; Docker &middot; 132 pytest tests</p>
@@ -285,44 +313,44 @@
           <li>Code: private repository, walkthrough on request</li>
           <li>Synthetic data only</li>
         </ul>
+        <div class="shot shopfront only-pro" aria-hidden="true"><span class="sb-front sb-closed"><span class="sb-paint">92.2% of fields right</span></span></div>
       </div>
       <div class="seal">
         <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
       </div>
     </article>
 
-    <article class="panel reveal">
+    <article class="panel reveal" id="focus-cat" style="--shop:#e3a712;--shop-ink:#1a1714;--shop-shadow:#f6d27a">
       <div class="num" aria-hidden="true">४</div>
       <div class="body">
-        <h3>Focus Cat</h3>
+        <h3>Focus Cat <span class="sub-name">browser extension</span></h3>
         <p class="tag">A browser extension that gives distracting sites a shared time budget, enforced by a cat.</p>
-        <p>You pick the sites and the times; the default is 10 minutes on Instagram. The cat peeks in before time runs out, then pounces: it closes the tab, lies across the page, or blocks it holding a sign ("Time to lock in", "Not today"). Wave the pointer at a blocked page and the cat watches it for three seconds, then eats it with a crunch synthesised in the browser. The budget survives closing and reopening the tab and refills after time away. Time only counts while the tab is active, the window is focused and the screen is unlocked.</p>
+        <p>You pick the sites and the time budget. When it runs out, the cat closes the tab, lies across the page or blocks it holding a sign ("Not today"). Time only counts while the tab is active and the screen is unlocked.</p>
         <h4>Implementation</h4>
         <ul>
-          <li><strong>Pure state modules.</strong> The timer logic and the settings parser are kept separate from the browser APIs, so they are tested with Node's built-in test runner.</li>
-          <li><strong>Least privilege.</strong> Host access starts at Instagram only. Each added site is an optional permission granted at save time, and the access is given back when the site is removed. Nothing leaves the browser.</li>
-          <li><strong>Hard to peel off.</strong> The overlay lives in a closed shadow DOM, and a MutationObserver restores it if it is deleted or hidden in DevTools.</li>
-          <li><strong>Tested in a real browser.</strong> Playwright drives Edge with the unpacked extension against a local placeholder page and checks the close, block and refill paths.</li>
-          <li><strong>Abuse limits.</strong> Snooze works once an hour.</li>
+          <li><strong>Pure state modules.</strong> Timer and settings logic sit apart from the browser APIs and run under Node's test runner.</li>
+          <li><strong>Least privilege.</strong> Each site is an optional permission, given back when the site is removed. Nothing leaves the browser.</li>
+          <li><strong>Tested in a real browser.</strong> Playwright drives Edge with the extension and checks the close, block and refill paths.</li>
         </ul>
         <p class="meta">JavaScript &middot; Chrome/Edge extension (Manifest V3) &middot; node:test, 20 tests &middot; Playwright</p>
         <ul class="evidence" aria-label="Evidence for Focus Cat">
           <li><a href="https://github.com/Krishnabasyal23/focus-cat" rel="noopener" target="_blank">Code</a></li>
           <li><a href="https://github.com/Krishnabasyal23/focus-cat/blob/main/PRIVACY.md" rel="noopener" target="_blank">Privacy policy</a></li>
         </ul>
+        <div class="shot shopfront only-pro" aria-hidden="true"><span class="sb-front sb-closed"><svg class="sb-cat" aria-hidden="true"><use href="#cat"/></svg></span></div>
       </div>
       <div class="seal">
-        <div class="stamp ok" role="img" aria-label="Status: complete"><span>Complete</span></div>
+        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
+        <p class="proof">Proof: the code and its 20 tests are public; load it unpacked in Chrome or Edge to try it.</p>
       </div>
     </article>
 
-    <article class="panel reveal" id="dinesafe">
+    <article class="panel reveal" id="dinesafe" style="--shop:#17663f">
       <div class="num" aria-hidden="true">५</div>
       <div class="body">
-        <h3>DineSafe Atlas</h3>
+        <h3>DineSafe Atlas <span class="sub-name">data analysis</span></h3>
         <p class="tag">Which deficiency categories separate a Conditional Pass from a Pass in Toronto restaurant inspections?</p>
-        <p>The city's open DineSafe data (123,627 rows) is cleaned into a two-table SQLite database: 82,949 inspections and 78,028 deficiencies, with two deficiency coding schemes merged and none left unmapped. Five SQL queries then compare pass and conditional-pass inspections, counting each inspection once.</p>
-        <p>The answer: no inspection with a pest control or food temperature finding got a plain pass. Food protection, hygiene and food-contact sanitation each appear in about 43% of conditional passes, three to six times their rate in passes. General cleaning is the most common finding everywhere and doesn't separate the two. Part of this is built into the rules: a conditional pass means an inspector made a significant or crucial finding.</p>
+        <p>The answer, from 123,627 rows of city open data cleaned into 82,949 inspections: no inspection with a pest control or food temperature finding got a plain pass, while food protection, hygiene and food-contact sanitation each show up in about 43% of conditional passes.</p>
         <figure class="shot"><img src="assets/dinesafe-chart.png" width="1500" height="840" loading="lazy" alt="Dot chart comparing, for nine deficiency categories, the share of pass and conditional-pass inspections citing each. Pest control and food temperature are 0% in passes and 42% and 24% in conditional passes."><figcaption>Share of inspections citing each category, passes with a deficiency (32,407) against conditional passes (4,950).</figcaption></figure>
         <p class="meta">Python &middot; pandas &middot; SQLite &middot; matplotlib &middot; pytest</p>
         <ul class="evidence" aria-label="Evidence for DineSafe Atlas">
@@ -414,7 +442,7 @@
   <!-- Play: a pocket Catino. The round is sealed with SHA-256 before it starts and checked afterward. -->
   <section id="play" class="scroll">
     <h2 class="section-title"><span class="dev">खेल</span> <span class="only-playful">Play</span><span class="only-pro">Demos</span></h2>
-    <p class="section-note only-playful">A pocket Catino. Cash out before the cat spots the butterfly. No money, no accounts, same idea as the real game: seal first, reveal after.</p>
+    <p class="section-note only-playful">A small version of Catino. Cash out before the cat spots the butterfly. The round is sealed before it starts, like in the real game. No money, no accounts.</p>
     <p class="section-note only-pro">Two interactive demos: a commit-and-reveal round you can verify yourself, and a ticket grader that explains each miss. No money, no accounts.</p>
     <div class="panel single reveal" id="game">
       <div class="body">
@@ -520,8 +548,7 @@
     <h2 class="section-title"><span class="dev">निवेदन</span> <span class="only-playful">Colophon</span><span class="only-pro">Contact</span></h2>
     <div class="panel reveal single has-plate">
       <div class="body">
-        <p class="only-playful">Like the inscription at the foot of a paubha, this is who made the work and why.</p>
-                <p class="only-playful">I've worked the line in a commercial kitchen. That's where the ideas come from: tickets, timing, portions, allergens, and the habit of checking that a thing was done right instead of assuming it was.</p>
+        <p class="only-playful">I've worked the line in a commercial kitchen, and a lot of these projects come from there: tickets, timing, portions, allergens, and checking a plate before it goes out.</p>
         <p class="only-pro">The fastest way to reach me is email. The resume has the full picture; the code is on GitHub.</p>
         <p class="only-pro"><a href="mailto:krishnapdbashyal23@gmail.com">krishnapdbashyal23@gmail.com</a> &middot; <a href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">Resume (PDF)</a></p>
         <span class="chop" role="img" aria-label="Red seal meaning verified">验</span>
@@ -605,10 +632,10 @@
     <p class="about-note only-pro">How the site is made and what the tags mean.</p>
     <p class="about-note only-playful">Why it looks like this, and what's hidden in it.</p>
       <h3>How it's made</h3>
-      <p class="only-pro">It's plain HTML, CSS and JavaScript. No framework and no build step, so it even opens straight from a file on your computer. The switch in the top right flips to the playful version, which is louder and has two small games and a cat in it.</p>
+      <p class="only-pro">The look comes from the hand-painted shop signs of Kathmandu's bazaars: every project gets its own signboard, and the shutter rolls up when you point at it. It's plain HTML, CSS and JavaScript with no framework or build step, so it opens straight from a file. The switch in the top right flips to the playful version, with two small games and a cat.</p>
       <p class="only-playful">The look comes from Nepal: prayer flags, the Himalayan ridge, dhaka cloth and pagoda roofs, with a bit of Chinese scroll and old engraving mixed in. It's ornament only (lotus, mandala, borders), no gods or sacred figures. Underneath it's plain HTML, CSS, JavaScript and SVG, with no framework.</p>
       <h3>What the tags mean</h3>
-      <p>Verifiable means you can check it yourself, usually because the code is public. Anything else says Prototype, In progress or Planned, and I only change that once the work is actually done. The demo games work the same way: the result is sealed before the round starts, so you can check I didn't change it afterwards.</p>
+      <p>Verifiable means the code is public and you can check the claim yourself. Everything else says Prototype, In progress or Planned, and a tag only changes once the work is done. The demo rounds work the same way: the result is sealed before the round starts, so you can check it wasn't changed afterwards.</p>
       <h3 class="only-playful">Things to find</h3>
       <dl class="feat only-playful">
         <dt>The cat on the prayer flags</dt>
@@ -657,7 +684,7 @@
   <label class="opt"><input type="checkbox" id="opt-trek"> Show the altitude trek meter</label>
   <div class="pp-visa" id="pp-visa" hidden>
     <span class="big">Visa approved</span>
-    <p>You explored plenty of the portfolio. Let's talk.</p>
+    <p>You've seen most of the site. My contact details are one click away.</p>
     <p class="links"><a href="#colophon" id="pp-contact">Go to contact</a></p>
   </div>
 </aside>

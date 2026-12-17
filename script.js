@@ -451,7 +451,7 @@ const passport = (() => {
     got[id] = new Date().toISOString();
     try { localStorage.setItem("portfolio-passport", JSON.stringify(got)); } catch { /* ignore */ }
     render();
-    say(count() === VISA_AT ? "Visa approved! Open your passport." : `New stamp: ${stamp.label}`);
+    say(count() === VISA_AT ? "Visa approved. Open your passport." : `New stamp: ${stamp.label}`);
     btn.classList.remove("pulse");
     void btn.offsetWidth; // restart the pulse animation
     btn.classList.add("pulse");
