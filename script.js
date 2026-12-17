@@ -942,3 +942,6 @@ let runIntro = () => {};
   }, { threshold: 0.6 });
   fronts.forEach((f) => seen.observe(f));
 })();
+
+// On touch screens there is no hover, so a tap on a Work picture rolls its shutter up (and a second tap down).
+document.addEventListener("click", (e) => e.target.closest("#work .lid")?.classList.toggle("open"));

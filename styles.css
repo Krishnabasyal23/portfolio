@@ -751,3 +751,10 @@ html[data-view="pro"] #skills > .panel { max-width: none; }
 
 /* the one-time roll-up when a shopfront first comes on screen (script.js) */
 html[data-view="pro"] .sb-front.peek .sb-shutter { transform: translateY(-104%); }
+
+/* every project picture in Work sits behind its own shutter, opened by pointing at the entry or tapping the picture */
+html[data-view="pro"] .lid { position: relative; display: block; overflow: hidden; border-radius: 3px; }
+html[data-view="pro"] .lid img { display: block; }
+html[data-view="pro"] .lid.open .sb-shutter { transform: translateY(-104%); }
+/* the painted word on every shutter says what pointing at it does */
+html[data-view="pro"] .sb-shutter::after { content: "Open shop"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(18px, 2vw, 28px)/1 var(--paint); letter-spacing: .04em; color: rgba(43, 33, 28, .42); }
