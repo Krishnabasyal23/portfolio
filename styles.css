@@ -591,9 +591,8 @@ html[data-view="pro"] .sb-shutter {
   background: repeating-linear-gradient(180deg, #a4a9ab 0 5px, #8d9294 5px 6px, #b7bbbc 6px 10px);
 }
 html[data-view="pro"] .sb-shutter { position: absolute; inset: 0 0 auto; height: 100%; border-bottom: 4px solid #6e7375; transition: transform .45s var(--ease); }
-/* with a mouse the shutter is fully down and rolls up when you point at the shop or its entry;
-   on touch screens there is no hover, so it stays mostly rolled up and the picture shows */
-@media (hover: none) { html[data-view="pro"] .sb-shutter { height: 34%; } }
+/* the shutter is fully down and rolls up when you point at (or tap) the shop or its entry */
+
 html[data-view="pro"] .shop:hover .sb-shutter, html[data-view="pro"] .shop:focus-visible .sb-shutter,
 html[data-view="pro"] #work .panel:hover .sb-shutter, html[data-view="pro"] #work .panel:focus-within .sb-shutter { transform: translateY(-104%); }
 html[data-view="pro"] .sb-inside { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 12px; text-align: center; color: var(--shop-ink, var(--plaster)); background: var(--shop, var(--ink)); }
