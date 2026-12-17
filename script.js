@@ -924,3 +924,21 @@ let runIntro = () => {};
   });
   viewer?.addEventListener("click", () => viewer.close());
 })();
+
+// Each shutter rolls up once by itself the first time its shopfront is on screen, so a visitor sees the
+// work before finding out the shutters can be played with. With reduced motion it simply stays up.
+(() => {
+  const fronts = document.querySelectorAll(".sb-front");
+  if (!fronts.length || !("IntersectionObserver" in window)) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      seen.unobserve(e.target);
+      setTimeout(() => {
+        e.target.classList.add("peek");
+        if (!still) setTimeout(() => e.target.classList.remove("peek"), 2200);
+      }, 500 + i * 150);
+    });
+  }, { threshold: 0.6 });
+  fronts.forEach((f) => seen.observe(f));
+})();

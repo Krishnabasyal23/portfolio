@@ -667,7 +667,7 @@ html[data-view="pro"] .colophon .panel { border-bottom: 0; }
   html[data-view="pro"] .street { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  html[data-view="pro"] .top nav { flex-wrap: nowrap; justify-content: flex-start; gap: 18px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  html[data-view="pro"] .top nav { flex-wrap: wrap; justify-content: flex-start; gap: 4px 16px; }
   html[data-view="pro"] .top nav a, html[data-view="pro"] .nav-btn { white-space: nowrap; }
   html[data-view="pro"] .hero { padding-top: 28px; padding-bottom: 36px; }
   html[data-view="pro"] .pro-sub { font-size: 15px; }
@@ -714,9 +714,9 @@ html[data-view="pro"] #work .panel h3 .sub-name { opacity: .85; font-size: 13px;
   html[data-view="pro"] #work .panel > .body > :is(.shot, .shots) { grid-column: 1; grid-row: auto; margin-top: 16px; }
 }
 @media (max-width: 760px) {
-  /* phones: Resume is already the first button on the page, and the fade says the menu scrolls */
+  /* phones: Resume is already the first button on the page */
   html[data-view="pro"] .top nav a[href$=".pdf"] { display: none; }
-  html[data-view="pro"] .top nav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+
 }
 @media (max-width: 480px) {
   html[data-view="pro"] .hero-links { gap: 8px 14px; }
@@ -750,3 +750,6 @@ html[data-view="pro"] #skills > .panel { max-width: none; }
   html[data-view="pro"] .path-split > .edu-title { grid-column: 2; grid-row: 1; }
   html[data-view="pro"] .path-split > .edu-title + .panel { grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 96px; }
 }
+
+/* the one-time roll-up when a shopfront first comes on screen (script.js) */
+html[data-view="pro"] .sb-front.peek .sb-shutter { transform: translateY(-104%); }
