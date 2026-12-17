@@ -183,7 +183,7 @@
       <p class="pro-sub only-pro">Computer Science &middot; Algoma University &middot; graduating 2027</p>
       <p class="lede only-playful">I build systems that show their work: games where fairness can be checked, simulations from the kitchen line, and analysis you can re-run.</p>
       <div class="bio">
-        <p>Hi! I'm in Ontario, and I build games and the systems underneath them, like the <a href="#catino">Catino</a> game server and the <a href="#kivost">KIVOST</a> kitchen trainer. I also do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
+        <p>Hi! I'm in Ontario, and I build games and the systems underneath them, like the <a href="#kivost">KIVOST</a> kitchen trainer and the <a href="#catino">Catino</a> game server. I also do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
       </div>
       <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
       <p class="hero-links only-pro"><a href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">resume</a><a href="https://github.com/Krishnabasyal23" rel="noopener" target="_blank">github</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener" target="_blank">linkedin</a><a href="mailto:krishnapdbashyal23@gmail.com">email</a></p>
@@ -208,35 +208,8 @@
     <p class="section-note only-playful">Each panel ends in a stamp. A stamp only says VERIFIABLE if you can check the claim yourself.</p>
     <p class="section-note only-pro">"Verifiable" means the code is public and you can check the claim yourself. Private repositories are marked as prototypes.</p>
 
-    <article class="panel reveal" id="catino">
-      <div class="num" aria-hidden="true">१</div>
-      <div class="body">
-        <h3>Catino</h3>
-        <p class="tag">A crash game where the crash is a cat getting distracted.</p>
-        <p>Up to 60 people join from their phones by scanning a QR code and bet on the same cat. Four seasons each change one rule, and the forecast shows the next three in advance.</p>
-        <h4><span class="only-playful">What it proves</span><span class="only-pro">Implementation</span></h4>
-        <ul>
-          <li><strong>Provable fairness.</strong> The server publishes a SHA-256 seal of its secret before anyone can cash out. Every player's device adds a random seed, and the crash point is the server value XOR a hash of all seeds, so neither side can steer it.</li>
-          <li><strong>Server is the source of truth.</strong> Payouts use exact decimals; the client only displays.</li>
-          <li><strong>Honest odds.</strong> Season bonuses default to +4%, which keeps every strategy under 100% return.</li>
-        </ul>
-        <p class="meta">Team project; I built most of the v2 server and the Unity game &middot; Unity 6 &middot; C# &middot; FastAPI &middot; SQLite &middot; SHA-256 &middot; MIT licence</p>
-        <ul class="evidence" aria-label="Evidence for Catino">
-          <li><a href="https://github.com/Krishnabasyal23/catino" rel="noopener" target="_blank">Client code</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2" rel="noopener" target="_blank">API code</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2/test" rel="noopener" target="_blank">223 server tests</a></li>
-          <li><a href="https://github.com/Krishnabasyal23/catino/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Release notes</a></li>
-        </ul>
-        <figure class="shot"><img src="assets/catino-round.png" width="960" height="540" loading="lazy" alt="Catino mid-round: a cat chases a fish across a summer meadow while the HUD shows a green FAIR-VERIFIED badge and a Distracted banner at 7.04x."><figcaption>A round of Catino ending in a distraction, with the fairness badge shown top left.</figcaption></figure>
-      </div>
-      <div class="seal">
-        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
-        <p class="proof">Proof: press <kbd>Q</kbd> in the game to open Schrödinger's Box and see the seal, seeds and math checked.</p>
-      </div>
-    </article>
-
     <article class="panel reveal" id="kivost">
-      <div class="num" aria-hidden="true">२</div>
+      <div class="num" aria-hidden="true">१</div>
       <div class="body">
         <h3>KIVOST <span class="sub-name">(kitchen training)</span></h3>
         <p class="tag">A kitchen training system: managers set the recipes, cooks practise them in a 3D kitchen, and a grader explains every plate.</p>
@@ -264,6 +237,33 @@
       <div class="seal">
         <div class="stamp wip" role="img" aria-label="Status: prototype"><span>Prototype</span></div>
         <p class="proof">Play it from the links. The code is private; I walk through it on request.</p>
+      </div>
+    </article>
+
+    <article class="panel reveal" id="catino">
+      <div class="num" aria-hidden="true">२</div>
+      <div class="body">
+        <h3>Catino</h3>
+        <p class="tag">A crash game where the crash is a cat getting distracted.</p>
+        <p>Up to 60 people join from their phones by scanning a QR code and bet on the same cat. Four seasons each change one rule, and the forecast shows the next three in advance.</p>
+        <h4><span class="only-playful">What it proves</span><span class="only-pro">Implementation</span></h4>
+        <ul>
+          <li><strong>Provable fairness.</strong> The server publishes a SHA-256 seal of its secret before anyone can cash out. Every player's device adds a random seed, and the crash point is the server value XOR a hash of all seeds, so neither side can steer it.</li>
+          <li><strong>Server is the source of truth.</strong> Payouts use exact decimals; the client only displays.</li>
+          <li><strong>Honest odds.</strong> Season bonuses default to +4%, which keeps every strategy under 100% return.</li>
+        </ul>
+        <p class="meta">Team project; I built most of the v2 server and the Unity game &middot; Unity 6 &middot; C# &middot; FastAPI &middot; SQLite &middot; SHA-256 &middot; MIT licence</p>
+        <ul class="evidence" aria-label="Evidence for Catino">
+          <li><a href="https://github.com/Krishnabasyal23/catino" rel="noopener" target="_blank">Client code</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2" rel="noopener" target="_blank">API code</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/KittyAPI/tree/develop-v2/test" rel="noopener" target="_blank">223 server tests</a></li>
+          <li><a href="https://github.com/Krishnabasyal23/catino/blob/main/CHANGELOG.md" rel="noopener" target="_blank">Release notes</a></li>
+        </ul>
+        <figure class="shot"><img src="assets/catino-round.png" width="960" height="540" loading="lazy" alt="Catino mid-round: a cat chases a fish across a summer meadow while the HUD shows a green FAIR-VERIFIED badge and a Distracted banner at 7.04x."><figcaption>A round of Catino ending in a distraction, with the fairness badge shown top left.</figcaption></figure>
+      </div>
+      <div class="seal">
+        <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
+        <p class="proof">Proof: press <kbd>Q</kbd> in the game to open Schrödinger's Box and see the seal, seeds and math checked.</p>
       </div>
     </article>
 
