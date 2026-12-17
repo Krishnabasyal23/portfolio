@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@300;400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%AA%8C&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 <script>
   // Pick the view before the page paints: ?view= in the link, else the saved choice, else the professional view.
   try {
@@ -211,7 +211,7 @@
       </a>
       <a class="shop" href="#focus-cat" style="--shop:#e3a712;--shop-ink:#1a1714;--shop-shadow:#f6d27a">
         <span class="sb-board">Focus Cat <small>browser extension</small></span>
-        <span class="sb-front"><span class="sb-inside"><svg class="sb-cat" aria-hidden="true"><use href="#cat"/></svg><span class="sb-paint">Not today</span></span><span class="sb-shutter" aria-hidden="true"></span></span>
+        <span class="sb-front"><img src="assets/focus-cat-pounce.jpg" width="1600" height="1000" alt=""><span class="sb-shutter" aria-hidden="true"></span></span>
         <span class="sb-plate ok">Verifiable</span>
       </a>
       <a class="shop" href="#dinesafe" style="--shop:#17663f">
@@ -340,7 +340,7 @@
           <li><a href="https://github.com/Krishnabasyal23/focus-cat" rel="noopener" target="_blank">Code</a></li>
           <li><a href="https://github.com/Krishnabasyal23/focus-cat/blob/main/PRIVACY.md" rel="noopener" target="_blank">Privacy policy</a></li>
         </ul>
-        <div class="shot shopfront only-pro" aria-hidden="true"><span class="sb-front"><span class="sb-inside"><svg class="sb-cat" aria-hidden="true"><use href="#cat"/></svg><span class="sb-paint">Not today</span></span><span class="sb-shutter" aria-hidden="true"></span></span></div>
+        <figure class="shot shopfront only-pro"><span class="sb-front"><img src="assets/focus-cat-pounce.jpg" width="1600" height="1000" loading="lazy" alt="Focus Cat on a placeholder feed, clawing three red scratches across the page as the break budget runs out."><span class="sb-shutter" aria-hidden="true"></span></span><figcaption>From the extension's demo page: the break budget is spent and the cat claws the page.</figcaption></figure>
       </div>
       <div class="seal">
         <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
@@ -496,7 +496,7 @@
 
   <div class="dhaka" aria-hidden="true"></div>
   <!-- Path: experience and education -->
-  <section id="path" class="scroll">
+  <section id="path" class="scroll path-split">
     <h2 class="section-title"><span class="dev">अनुभव</span> Experience</h2>
     <div class="panel single reveal">
       <div class="body">
@@ -696,6 +696,7 @@
 <!-- Portal effect for in-page jumps: one full-screen canvas drawn by script.js. -->
 <canvas class="portal" id="portal" aria-hidden="true"></canvas>
 
-<script src="script.js"></script>
+<dialog class="viewer" id="viewer" aria-label="Enlarged screenshot"><img alt=""><button class="btn alt" type="button" autofocus>Close</button></dialog>
+<script src="script.js?v=3"></script>
 </body>
 </html>

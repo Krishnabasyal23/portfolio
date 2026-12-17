@@ -595,10 +595,6 @@ html[data-view="pro"] .sb-shutter { position: absolute; inset: 0 0 auto; height:
 
 html[data-view="pro"] .shop:hover .sb-shutter, html[data-view="pro"] .shop:focus-visible .sb-shutter,
 html[data-view="pro"] #work .panel:hover .sb-shutter, html[data-view="pro"] #work .panel:focus-within .sb-shutter { transform: translateY(-104%); }
-html[data-view="pro"] .sb-inside { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 12px; text-align: center; color: var(--shop-ink, var(--plaster)); background: var(--shop, var(--ink)); }
-html[data-view="pro"] .sb-inside small { font: 500 13px/1.3 var(--sans); opacity: .85; }
-html[data-view="pro"] .sb-paint { font: 400 20px/1.2 var(--paint); color: inherit; }
-html[data-view="pro"] .sb-cat { width: 64px; height: 64px; color: var(--ink); --cat-fill: var(--plaster); }
 html[data-view="pro"] .sb-plate { align-self: flex-start; margin: 10px 6px 0; padding: 2px 10px; font: 600 13px/1.5 var(--sans); background: var(--plaster); border: 1.5px solid currentColor; border-radius: 3px; }
 html[data-view="pro"] .sb-plate.ok { color: var(--ok); }
 html[data-view="pro"] .sb-plate.wip { color: var(--wip); }
@@ -726,10 +722,31 @@ html[data-view="pro"] #work .panel h3 .sub-name { opacity: .85; font-size: 13px;
   html[data-view="pro"] .hero-links { gap: 8px 14px; }
   html[data-view="pro"] .hero-links .hero-cta { padding: 8px 12px; }
 }
-/* entries with no screenshot show their shopfront from the street, shutter down, in the picture column */
+/* Focus Cat's entry keeps its shopfront: the screenshot sits behind the shutter, as on the street */
 html[data-view="pro"] .shopfront .sb-front { margin: 0; border-top: 3px solid #2b211c; border-radius: 3px; }
-html[data-view="pro"] .shopfront .sb-paint { font-size: 36px; }
-html[data-view="pro"] .shopfront .sb-inside small { font-size: 16px; }
-html[data-view="pro"] .shopfront .sb-cat { width: 120px; height: 120px; }
-@media (max-width: 900px) { html[data-view="pro"] #work .shopfront { display: none; } }
 @media (max-width: 760px) { html[data-view="pro"] .scroll { margin: 20px 10px; padding-inline: 16px; } }
+
+/* double-clicking a shopfront pulls its shutter back down until the pointer leaves */
+html[data-view="pro"] .shut .sb-shutter { transform: none !important; }
+html[data-view="pro"] .shop .sb-front { cursor: zoom-in; }
+
+/* street screenshots open larger in a native dialog */
+.viewer { max-width: min(1200px, 94vw); padding: 12px; background: #1a1714; border: 3px solid #2b211c; border-radius: 4px; }
+.viewer::backdrop { background: rgba(26, 23, 20, .82); }
+.viewer img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto 12px; background: #fff; cursor: zoom-out; }
+.viewer .btn { display: block; margin: 0 auto; color: #1a1714; background: var(--plaster, #f3eee6); border-color: var(--plaster, #f3eee6); }
+
+/* research reads as three side-by-side cards; skills use the full plaster width */
+html[data-view="pro"] #skills > .panel { max-width: none; }
+@media (min-width: 901px) {
+  html[data-view="pro"] #research { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+  html[data-view="pro"] #research > :not(.panel) { grid-column: 1 / -1; }
+  html[data-view="pro"] #research > .panel { display: flex; flex-direction: column; max-width: none; }
+  html[data-view="pro"] #research > .panel > .seal { order: -1; padding: 0 0 12px; }
+
+  /* experience on the left, education beside it */
+  html[data-view="pro"] .path-split { display: grid; grid-template-columns: minmax(0, 880px) minmax(260px, 1fr); column-gap: 56px; align-items: start; }
+  html[data-view="pro"] .path-split > * { grid-column: 1; }
+  html[data-view="pro"] .path-split > .edu-title { grid-column: 2; grid-row: 1; }
+  html[data-view="pro"] .path-split > .edu-title + .panel { grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 96px; }
+}

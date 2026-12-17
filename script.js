@@ -896,3 +896,31 @@ let runIntro = () => {};
     if (v === "playful") document.dispatchEvent(new CustomEvent("stamp", { detail: "arrive" })); // the arrival stamp is skipped while the page is professional
   }));
 })();
+
+// Shopfronts. A click on a street screenshot opens it larger instead of following the link;
+// a double-click pulls the shutter back down until the pointer leaves. The click waits a beat
+// so a double-click is not also read as two clicks.
+(() => {
+  const viewer = document.getElementById("viewer");
+  let pending;
+  document.addEventListener("click", (e) => {
+    const front = e.target.closest(".shop .sb-front"), img = front?.querySelector("img");
+    if (!img || !viewer || !viewer.showModal) return;
+    e.preventDefault();
+    clearTimeout(pending);
+    if (e.detail > 1) return;
+    pending = setTimeout(() => {
+      viewer.querySelector("img").src = img.currentSrc || img.src;
+      viewer.showModal();
+    }, 250);
+  });
+  document.addEventListener("dblclick", (e) => {
+    const front = e.target.closest(".sb-front");
+    if (!front) return;
+    clearTimeout(pending);
+    const holder = front.closest(".shop, .panel") || front;
+    holder.classList.add("shut");
+    holder.addEventListener("pointerleave", () => holder.classList.remove("shut"), { once: true });
+  });
+  viewer?.addEventListener("click", () => viewer.close());
+})();
