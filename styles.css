@@ -722,8 +722,6 @@ html[data-view="pro"] #work .panel h3 .sub-name { opacity: .85; font-size: 13px;
   html[data-view="pro"] .hero-links { gap: 8px 14px; }
   html[data-view="pro"] .hero-links .hero-cta { padding: 8px 12px; }
 }
-/* Focus Cat's entry keeps its shopfront: the screenshot sits behind the shutter, as on the street */
-html[data-view="pro"] .shopfront .sb-front { margin: 0; border-top: 3px solid #2b211c; border-radius: 3px; }
 @media (max-width: 760px) { html[data-view="pro"] .scroll { margin: 20px 10px; padding-inline: 16px; } }
 
 /* double-clicking a shopfront pulls its shutter back down until the pointer leaves */
