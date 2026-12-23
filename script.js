@@ -897,51 +897,41 @@ let runIntro = () => {};
   }));
 })();
 
-// Shopfronts. A click on a street screenshot opens it larger instead of following the link;
-// a double-click pulls the shutter back down until the pointer leaves. The click waits a beat
-// so a double-click is not also read as two clicks.
+// Shutters. A click opens one and it stays open; a click on the open picture enlarges it, and a double-click
+// pulls the shutter back down. Enlarging waits a beat so a double-click is not also read as a single one.
 (() => {
   const viewer = document.getElementById("viewer");
-  let pending;
+  let pending, justOpened = false;
   document.addEventListener("click", (e) => {
-    const front = e.target.closest(".shop .sb-front"), img = front?.querySelector("img");
-    if (!img || !viewer || !viewer.showModal) return;
+    if (document.documentElement.dataset.view !== "pro") return;
+    const front = e.target.closest(".sb-front, .lid"), img = front?.querySelector("img");
+    if (!img) return;
     e.preventDefault();
     clearTimeout(pending);
-    if (e.detail > 1) return;
+    if (e.detail > 1) {
+      if (!justOpened) front.classList.remove("open");
+      return;
+    }
+    justOpened = !front.classList.contains("open");
+    if (justOpened) { front.classList.add("open"); return; }
+    if (!viewer?.showModal) return;
     pending = setTimeout(() => {
-      viewer.querySelector("img").src = img.currentSrc || img.src;
+      const big = viewer.querySelector("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
       viewer.showModal();
     }, 250);
   });
-  document.addEventListener("dblclick", (e) => {
-    const front = e.target.closest(".sb-front");
-    if (!front) return;
-    clearTimeout(pending);
-    const holder = front.closest(".shop, .panel") || front;
-    holder.classList.add("shut");
-    holder.addEventListener("pointerleave", () => holder.classList.remove("shut"), { once: true });
-  });
   viewer?.addEventListener("click", () => viewer.close());
-})();
 
-// Each shutter rolls up once by itself the first time its shopfront is on screen, so a visitor sees the
-// work before finding out the shutters can be played with. With reduced motion it simply stays up.
-(() => {
+  // The street shutters roll up by themselves the first time they are on screen, and stay up.
   const fronts = document.querySelectorAll(".sb-front");
-  if (!fronts.length || !("IntersectionObserver" in window)) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window)) { fronts.forEach((f) => f.classList.add("open")); return; }
   const seen = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
       seen.unobserve(e.target);
-      setTimeout(() => {
-        e.target.classList.add("peek");
-        if (!still) setTimeout(() => e.target.classList.remove("peek"), 2200);
-      }, 500 + i * 150);
+      setTimeout(() => e.target.classList.add("open"), 500 + i * 150);
     });
   }, { threshold: 0.6 });
   fronts.forEach((f) => seen.observe(f));
 })();
-
-// On touch screens there is no hover, so a tap on a Work picture rolls its shutter up (and a second tap down).
-document.addEventListener("click", (e) => e.target.closest("#work .lid")?.classList.toggle("open"));

@@ -583,18 +583,18 @@ html[data-view="pro"] .sb-board, html[data-view="pro"] #work .panel h3 {
 html[data-view="pro"] .sb-board small, html[data-view="pro"] #work .panel h3 .sub-name { display: block; margin-top: 2px; font: 500 13px/1.3 var(--sans); opacity: .85; text-shadow: none; }
 html[data-view="pro"] #work .panel h3 { display: inline-block; justify-self: start; min-width: min(100%, 320px); padding: 14px 22px 12px; font-size: 28px; }
 
-/* the shopfront: screenshot behind a rolled-steel shutter that rolls up when you point at it */
+/* the shopfront: screenshot behind a rolled-steel shutter that a click opens */
 html[data-view="pro"] .sb-front { position: relative; display: block; aspect-ratio: 16 / 10; margin: 0 6px; overflow: hidden; background: #1a1714; border: 3px solid #2b211c; border-top: 0; }
 html[data-view="pro"] .sb-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
 html[data-view="pro"] .sb-light img { object-fit: contain; background: #fff; }
 html[data-view="pro"] .sb-shutter {
   background: repeating-linear-gradient(180deg, #a4a9ab 0 5px, #8d9294 5px 6px, #b7bbbc 6px 10px);
 }
-html[data-view="pro"] .sb-shutter { position: absolute; inset: 0 0 auto; height: 100%; border-bottom: 4px solid #6e7375; transition: transform .45s var(--ease); }
-/* the shutter is fully down and rolls up when you point at (or tap) the shop or its entry */
-
-html[data-view="pro"] .shop:hover .sb-shutter, html[data-view="pro"] .shop:focus-visible .sb-shutter,
-html[data-view="pro"] #work .panel:hover .sb-shutter, html[data-view="pro"] #work .panel:focus-within .sb-shutter { transform: translateY(-104%); }
+html[data-view="pro"] .sb-shutter { position: absolute; inset: 0 0 auto; width: 100%; height: 100%; padding: 0; border: 0; border-bottom: 4px solid #6e7375; cursor: pointer; transition: transform .45s var(--ease), visibility .45s; }
+/* open stays open until a double-click (script.js); hidden so an open shutter leaves the tab order */
+html[data-view="pro"] .open > .sb-shutter { transform: translateY(-104%); visibility: hidden; }
+/* no shutters in the playful view, or without JavaScript to open them */
+html:not([data-view="pro"]) .sb-shutter, html:not(.armed) .sb-shutter { display: none !important; }
 html[data-view="pro"] .sb-plate { align-self: flex-start; margin: 10px 6px 0; padding: 2px 10px; font: 600 13px/1.5 var(--sans); background: var(--plaster); border: 1.5px solid currentColor; border-radius: 3px; }
 html[data-view="pro"] .sb-plate.ok { color: var(--ok); }
 html[data-view="pro"] .sb-plate.wip { color: var(--wip); }
@@ -724,11 +724,9 @@ html[data-view="pro"] #work .panel h3 .sub-name { opacity: .85; font-size: 13px;
 }
 @media (max-width: 760px) { html[data-view="pro"] .scroll { margin: 20px 10px; padding-inline: 16px; } }
 
-/* double-clicking a shopfront pulls its shutter back down until the pointer leaves */
-html[data-view="pro"] .shut .sb-shutter { transform: none !important; }
-html[data-view="pro"] .shop .sb-front { cursor: zoom-in; }
+html[data-view="pro"] .sb-front.open, html[data-view="pro"] .lid.open { cursor: zoom-in; }
 
-/* street screenshots open larger in a native dialog */
+/* open pictures enlarge in a native dialog */
 .viewer { max-width: min(1200px, 94vw); padding: 12px; background: #1a1714; border: 3px solid #2b211c; border-radius: 4px; }
 .viewer::backdrop { background: rgba(26, 23, 20, .82); }
 .viewer img { display: block; max-width: 100%; max-height: 80vh; margin: 0 auto 12px; background: #fff; cursor: zoom-out; }
@@ -749,12 +747,8 @@ html[data-view="pro"] #skills > .panel { max-width: none; }
   html[data-view="pro"] .path-split > .edu-title + .panel { grid-column: 2; grid-row: 2 / span 4; position: sticky; top: 96px; }
 }
 
-/* the one-time roll-up when a shopfront first comes on screen (script.js) */
-html[data-view="pro"] .sb-front.peek .sb-shutter { transform: translateY(-104%); }
-
-/* every project picture in Work sits behind its own shutter, opened by pointing at the entry or tapping the picture */
+/* every project picture in Work sits behind its own shutter, opened by a click or the keyboard */
 html[data-view="pro"] .lid { position: relative; display: block; overflow: hidden; border-radius: 3px; }
 html[data-view="pro"] .lid img { display: block; }
-html[data-view="pro"] .lid.open .sb-shutter { transform: translateY(-104%); }
-/* the painted word on every shutter says what pointing at it does */
+/* the painted word on every shutter says what a click does */
 html[data-view="pro"] .sb-shutter::after { content: "Open shop"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(18px, 2vw, 28px)/1 var(--paint); letter-spacing: .04em; color: rgba(43, 33, 28, .42); }
