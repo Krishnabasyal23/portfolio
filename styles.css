@@ -143,7 +143,7 @@ h1 { margin: 4px 0 14px; font: 700 clamp(48px, 9vw, 88px)/1 var(--serif); color:
 .num { font: 46px/1 var(--dev); color: var(--vermilion); }
 .panel h3 { margin: 0; font: 700 30px/1.15 var(--serif); }
 .tag { margin: 2px 0 12px; font: italic 500 18px var(--serif); color: var(--indigo); }
-.panel h4 { margin: 18px 0 6px; font: 500 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--vermilion); }
+.panel h4, .panel .skills h3 { margin: 18px 0 6px; font: 500 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--vermilion); }
 .panel ul { margin: 0; padding-left: 20px; }
 .panel li { margin-bottom: 6px; }
 .meta { margin: 16px 0 0; font-size: 14px; color: #5a4636; border-top: 1px solid var(--gold-dim); padding-top: 10px; }
@@ -552,7 +552,7 @@ html[data-view="pro"] h1 .last { font-weight: 400; }
 html[data-view="pro"] .intro > .dev-name { grid-column: 2; display: block !important; margin: 0; font: 400 clamp(30px, 4vw, 46px)/1 var(--paint); color: var(--mustard); text-shadow: 2px 2px 0 rgba(0, 0, 0, .35); }
 html[data-view="pro"] .pro-sub { margin: 8px 0 4px; font: 500 17px var(--sans); color: var(--plaster); }
 html[data-view="pro"] .bio { display: block; max-width: 44em; }
-html[data-view="pro"] .bio p { margin: 0; font-size: 17px; line-height: 1.6; color: rgba(244, 240, 231, .86); }
+html[data-view="pro"] .bio p { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: rgba(244, 240, 231, .86); }
 html[data-view="pro"] .bio a { color: var(--plaster); text-decoration: underline; text-decoration-color: rgba(244, 240, 231, .5); }
 html[data-view="pro"] .bio a:hover { text-decoration-color: var(--mustard); }
 .hero-links { display: none; }
@@ -580,7 +580,7 @@ html[data-view="pro"] .sb-board, html[data-view="pro"] #work .panel h3 {
   border-radius: 3px;
   outline: 1.5px solid color-mix(in srgb, var(--shop-ink, var(--plaster)) 55%, transparent); outline-offset: -8px;
 }
-html[data-view="pro"] .sb-board small, html[data-view="pro"] #work .panel h3 .sub-name { display: block; margin-top: 2px; font: 500 13px/1.3 var(--sans); opacity: .85; text-shadow: none; }
+html[data-view="pro"] .sb-board small, html[data-view="pro"] #work .panel h3 .sub-name { display: block; margin-top: 2px; font: 500 13px/1.3 var(--sans); opacity: 1; text-shadow: none; }
 html[data-view="pro"] #work .panel h3 { display: inline-block; justify-self: start; min-width: min(100%, 320px); padding: 14px 22px 12px; font-size: 28px; }
 
 /* the shopfront: screenshot behind a rolled-steel shutter that a click opens */
@@ -614,7 +614,7 @@ html[data-view="pro"] .panel::before, html[data-view="pro"] .panel::after { disp
 html[data-view="pro"] .panel h3 { font: 600 21px/1.3 var(--sans); color: var(--ink); }
 html[data-view="pro"] .tag { margin: 12px 0 12px; font: 500 17px/1.5 var(--sans); color: var(--ink); }
 html[data-view="pro"] .tag + p:not(.ticket)::first-letter { float: none; padding: 0; font: inherit; color: inherit; text-shadow: none; }
-html[data-view="pro"] .panel h4 { margin: 18px 0 6px; font: 600 15px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+html[data-view="pro"] .panel h4, html[data-view="pro"] .panel .skills h3 { margin: 18px 0 6px; font: 600 15px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
 html[data-view="pro"] .meta { margin-top: 16px; padding-top: 0; font-size: 14px; color: var(--mute); border-top: 0; }
 html[data-view="pro"] .evidence li { color: var(--mute); border-color: var(--line); }
 html[data-view="pro"] .evidence a { color: var(--link); text-decoration: none; }
@@ -708,7 +708,7 @@ html[data-view="pro"] #work .panel > .seal { order: 1; flex-direction: row; alig
 html[data-view="pro"] #work .panel > .body > :is(.shot, .shots) { grid-column: 2; grid-row: 1 / span 9; align-self: start; max-width: none; margin-top: 0; }
 html[data-view="pro"] #work .panel:not(#dinesafe) .tag + p, html[data-view="pro"] #work .panel h4 { display: none; }
 html[data-view="pro"] #work .panel ul:not(.evidence) li:nth-child(n+3) { display: none; }
-html[data-view="pro"] #work .panel h3 .sub-name { opacity: .85; font-size: 13px; }
+html[data-view="pro"] #work .panel h3 .sub-name { opacity: 1; font-size: 13px; }
 @media (max-width: 900px) {
   html[data-view="pro"] #work .panel:has(.shot) { grid-template-columns: minmax(0, 1fr); }
   html[data-view="pro"] #work .panel > .body > :is(.shot, .shots) { grid-column: 1; grid-row: auto; margin-top: 16px; }
@@ -752,3 +752,9 @@ html[data-view="pro"] .lid { position: relative; display: block; overflow: hidde
 html[data-view="pro"] .lid img { display: block; }
 /* the painted word on every shutter says what a click does */
 html[data-view="pro"] .sb-shutter::after { content: "Open shop"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(18px, 2vw, 28px)/1 var(--paint); letter-spacing: .04em; color: rgba(43, 33, 28, .42); }
+
+/* the pictures are taller than the text: the spare height goes below the text, not between its lines */
+html[data-view="pro"] #work .panel:has(.shot) { grid-template-rows: repeat(8, auto) 1fr; row-gap: 0; }
+html[data-view="pro"] .panel p, html[data-view="pro"] .panel li, html[data-view="pro"] .section-note { text-wrap: pretty; }
+html[data-view="pro"] .panel h3 { text-wrap: balance; }
+html[data-view="pro"] #work #dinesafe .tag + p { margin-top: 0; }

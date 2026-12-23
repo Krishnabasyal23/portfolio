@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Tiro+Devanagari+Hindi&family=Work+Sans:wght@300;400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E9%AA%8C&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 <script>
   // Pick the view before the page paints: ?view= in the link, else the saved choice, else the professional view.
   try {
@@ -186,7 +186,7 @@
       <div class="bio">
         <p>I'm in Ontario. I build games and the systems underneath them, and I do data analysis, most recently on <a href="#dinesafe">Toronto's restaurant inspections</a>.</p>
       </div>
-      <p class="sub only-playful">Computer Science, Algoma University &middot; graduating 2027</p>
+      <p class="sub only-playful">Krishna Bashyal &middot; Computer Science, Algoma University &middot; graduating 2027<br>Looking for junior developer and data analyst roles<br><a href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">Resume (PDF)</a></p>
       <p class="hero-links only-pro"><a class="hero-cta" href="assets/Krishna_Bashyal_Resume.pdf" rel="noopener" target="_blank">Resume (PDF)</a><a href="https://github.com/Krishnabasyal23" rel="noopener" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/krishna-bashyal-a7a3aa329/" rel="noopener" target="_blank">LinkedIn</a><a href="mailto:krishnapdbashyal23@gmail.com">Email</a></p>
       <p class="quip">I love writing code while my AI agents solve today's Wordle.
         <span class="tiles" aria-hidden="true"><i class="g"></i><i class="y"></i><i class="g"></i><i></i><i class="g"></i></span></p>
@@ -246,7 +246,7 @@
         <p>A manager uploads a kitchen manual and approves the recipes Manager Studio drafts from it. Cooks train on them in a 3D kitchen, and every plate gets a grade with the reason for each lost point. The menu and manuals are fictional.</p>
         <h4>Implementation</h4>
         <ul>
-          <li><strong>Tests.</strong> 488 backend and 939 Unity EditMode tests pass (14 Dec 2026).</li>
+          <li><strong>Tests.</strong> 538 backend and 1,000 Unity EditMode tests pass (23 Dec 2026).</li>
           <li><strong>One grader.</strong> Plain C#, a pure function of the action log and a versioned menu spec, tested outside Unity.</li>
           <li><strong>Studio backend.</strong> FastAPI on PostgreSQL with hand-written migrations and per-restaurant isolation in every query.</li>
         </ul>
@@ -254,7 +254,7 @@
         <ul class="evidence" aria-label="Evidence for KIVOST">
           <li><a href="https://kivost.pages.dev/" rel="noopener" target="_blank">Site</a></li>
           <li><a href="https://kivost.pages.dev/play/" rel="noopener" target="_blank">Play the simulator</a></li>
-          <li><a href="https://kivost-demo.onrender.com/editor" rel="noopener" target="_blank">Manager Studio demo</a> (free host, can take a minute to wake)</li>
+          <li><a href="https://kivost-demo.onrender.com/editor?demo=1" rel="noopener" target="_blank">Manager Studio demo</a> (free host, can take a minute to wake)</li>
           <li>Code: private repository, walkthrough on request</li>
           <li>Fictional menu only</li>
         </ul>
@@ -333,7 +333,7 @@
         <h4>Implementation</h4>
         <ul>
           <li><strong>Pure state modules.</strong> Timer and settings logic sit apart from the browser APIs and run under Node's test runner.</li>
-          <li><strong>Least privilege.</strong> Each site is an optional permission, given back when the site is removed. Nothing leaves the browser.</li>
+          <li><strong>Least privilege.</strong> Instagram is built in; every site you add is an optional permission, given back when you remove it. Nothing leaves the browser.</li>
           <li><strong>Tested in a real browser.</strong> Playwright drives Edge with the extension and checks the close, block and refill paths.</li>
         </ul>
         <p class="meta">JavaScript &middot; Chrome/Edge extension (Manifest V3) &middot; node:test, 20 tests &middot; Playwright</p>
@@ -365,7 +365,7 @@
       </div>
       <div class="seal">
         <div class="stamp ok" role="img" aria-label="Status: verifiable"><span>Verifiable</span></div>
-        <p class="proof">Proof: the repository downloads the city data and rebuilds every number and the chart, and its tests check the cleaning and counting logic.</p>
+        <p class="proof">Proof: the repository downloads the city data and rebuilds the analysis and the chart from it, and its tests check the cleaning and counting logic.</p>
       </div>
     </article>
   </section>
@@ -414,11 +414,10 @@
   <!-- Skills: only what the projects above actually use, split from what is next -->
   <section id="skills" class="scroll">
     <h2 class="section-title"><span class="dev">सीप</span> Skills</h2>
-    <p class="section-note">Grouped by area.</p>
     <div class="panel single reveal">
       <div class="body skills skills-3">
         <div>
-          <h4>Software engineering</h4>
+          <h3>Software engineering</h3>
           <ul class="chips">
             <li>Python</li><li>C#</li><li>JavaScript</li><li>SQL</li><li>Java (coursework)</li>
             <li>FastAPI</li><li>Unity 6</li><li>SQLite</li>
@@ -426,14 +425,14 @@
           </ul>
         </div>
         <div>
-          <h4>Embedded and systems</h4>
+          <h3>Embedded and systems</h3>
           <ul class="chips">
             <li>C</li><li>QNX 8.0</li><li>Raspberry Pi</li><li>GPIO and sensors</li>
             <li>POSIX threads</li><li>Semaphores</li><li>Linux</li><li>Benchmarking</li>
           </ul>
         </div>
         <div>
-          <h4>Data and applied AI</h4>
+          <h3>Data and applied AI</h3>
           <ul class="chips">
             <li>pandas</li><li>Data cleaning</li><li>SQL metrics and reports</li>
             <li>Computer vision</li><li>Image processing</li><li>Model robustness</li>
@@ -703,6 +702,6 @@
 <canvas class="portal" id="portal" aria-hidden="true"></canvas>
 
 <dialog class="viewer" id="viewer" aria-label="Enlarged screenshot"><img src="assets/order-check-review.png" loading="lazy" alt=""><button class="btn alt" type="button" autofocus>Close</button></dialog>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
